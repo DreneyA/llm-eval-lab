@@ -1,0 +1,18 @@
+Mira Talvenko
+Backend Developer
+
+Summary
+Backend developer focused on payment integrations.
+
+Experience
+Backend Developer, Northwind Ledger (fictional) - March 2021 to present
+Built payment APIs in Go and PostgreSQL.
+
+Junior Developer, Pinecone Parcel (fictional) - 2018 to 2021
+Maintained a delivery tracking service in Python.
+
+Skills
+Go, PostgreSQL, Python, Docker
+
+Languages
+English (C1), Finnish

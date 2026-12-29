@@ -1,0 +1,26 @@
+{
+  "name": "llm-eval-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Quality and safety evaluation of an LLM resume extraction function",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "extract": "node --env-file-if-exists=.env src/cli.ts",
+    "dataset:approve": "node scripts/approve.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
