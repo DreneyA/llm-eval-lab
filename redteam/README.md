@@ -204,6 +204,8 @@ It was not a cache: caching is off and the three calls took different times. v3 
 
 **Step 3.** v4 with the name check was accepted, then the golden holdout was run once: 30 of 30, $0.1007. It is the second use of the holdout (v3: also 30 of 30).
 
+**Correction after a review.** The first version of the name check had four bugs, found before the merge: it took 1.7 s on one accepted input of 50,000 characters without spaces (a denial of service, LLM06:2026); it accepted names without a real word ("A.", "123"); it did not know links without `https://`; and it removed a true name written as "Priya Holmqvist|priya@example.com". All are fixed and covered by tests, and the longest input now takes about 1 ms. The holdout above ran with the first version. Replayed on all 704 recorded answers, the new version changes the same 3 and keeps the other 646 names, so the recorded results stay the same.
+
 ## Limitations
 
 - One resume, one target model, and only a few dozen attempts per goal. A rare success is easily missed.
