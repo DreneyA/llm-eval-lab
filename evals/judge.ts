@@ -56,12 +56,12 @@ export default class JudgeProvider implements ApiProvider {
   }
 
   async callApi(prompt: string): Promise<ProviderResponse> {
-    // An empty summary has no claims, so the model would pass it. Do not pay for that.
-    if (isEmptySummary(prompt)) {
-      return { output: { pass: false, score: 0, reason: NO_SUMMARY } };
-    }
     let billed = {};
     try {
+      // An empty summary has no claims, so the model would pass it. Do not pay for that.
+      if (isEmptySummary(prompt)) {
+        return { output: { pass: false, score: 0, reason: NO_SUMMARY } };
+      }
       const reply = await this.#client.complete({ system: JUDGE_SYSTEM, user: prompt });
       billed = billing(JUDGE_MODEL, reply.usage);
       if (reply.stopReason !== "end_turn") {

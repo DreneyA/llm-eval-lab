@@ -14,6 +14,11 @@ const load = (path: string) => rescore(JSON.parse(readFileSync(path, "utf8")) as
 const before = load(beforeFile);
 const after = load(afterFile);
 const ids = (rows: Rescored[]) => rows.map((r) => r.id).sort().join();
+for (const rows of [before, after]) {
+  if (new Set(rows.map((r) => r.id)).size < rows.length) {
+    throw new Error("Repeated cases: use npm run stability for runs with --repeat");
+  }
+}
 if (ids(before) !== ids(after)) throw new Error("The runs contain different cases");
 
 const passed = (rows: Rescored[], category?: string) => {

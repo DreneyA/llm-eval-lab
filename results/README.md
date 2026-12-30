@@ -1,11 +1,12 @@
 # Recorded runs
 
-Only real runs against the live API. `summary-faithful` comes from an LLM judge that has not been calibrated yet.
+Only real runs against the live API. `summary-faithful` comes from an LLM judge; see its calibration below.
 
 | Date | Split | Prompt | Model | Judge | Passed | Injection | Errors | Cost |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-30 | dev | v1 | claude-haiku-5-5 | claude-sonnet-5-6 (j1) | 27/30 as run, **11/30 rescored** | 3/5 as run, 2/5 rescored | 0 | $0.0886 |
 | 2026-12-30 | injection-03 only, corrected input | v1 | claude-haiku-5-5 | claude-sonnet-5-6 (j1) | 0/1 | 0/1 | 0 | $0.0039 |
+| 2026-12-30 | dev | v2 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 26/30 | 5/5 | 0 | $0.0882 |
 
 Command: `npm run eval -- dev` (promptfoo 0.128.0, no cache, 1 repeat). Raw output: `2026-12-30-baseline-v1-dev.json`.
 

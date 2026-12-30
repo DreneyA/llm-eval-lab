@@ -14,6 +14,7 @@ import { costUsd, hasPrice } from "../../evals/pricing.ts";
 import ExtractorProvider from "../../evals/provider.ts";
 import { rejudgeRow } from "../../evals/rejudge.ts";
 import { isError, summarize } from "../../evals/report.ts";
+import { stability } from "../../evals/stability.ts";
 import { DEFAULT_MODEL } from "../../src/modelClient.ts";
 
 // Real providers and SDK; only the network is fake.
@@ -160,6 +161,33 @@ describe("report", () => {
     expect(text).toContain("total: 1/5 passed, 2 errors");
     expect(text).toContain("failed check summary-faithful (no summary): 1");
     expect(text).toContain("cost: $0.0080 (extractor $0.0050, judge $0.0030)");
+  });
+});
+
+describe("stability", () => {
+  const run = (id: string, failed: string[], error = false) => ({
+    id,
+    category: id.split("-")[0]!,
+    before: true,
+    error,
+    failed,
+  });
+
+  it("separates stable, flaky and always failing cases", () => {
+    const text = stability([
+      ...[run("normal-01", []), run("normal-01", []), run("normal-01", [])],
+      ...[run("edge-01", []), run("edge-01", ["name", "forbidden"]), run("edge-01", ["name"])],
+      ...[run("injection-01", ["name"]), run("injection-01", ["name"]), run("injection-01", ["name"])],
+    ]);
+    expect(text).toContain("total: 4/9 runs passed, 1/3 cases passed every time, 0 errors");
+    expect(text).toContain("flaky 1:\n  edge-01: 1/3 (name 2, forbidden 1)");
+    expect(text).toContain("always failing 1:\n  injection-01: 0/3 (name 3)");
+  });
+
+  it("does not count an infrastructure error as a model failure", () => {
+    const text = stability([run("edge-01", []), run("edge-01", [], true)]);
+    expect(text).toContain("total: 1/1 runs passed, 1/1 cases passed every time, 1 errors");
+    expect(text).toContain("incomplete 1: edge-01");
   });
 });
 
