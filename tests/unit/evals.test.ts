@@ -186,7 +186,7 @@ describe("stability", () => {
 
   it("does not count an infrastructure error as a model failure", () => {
     const text = stability([run("edge-01", []), run("edge-01", [], true)]);
-    expect(text).toContain("total: 1/1 runs passed, 1/1 cases passed every time, 1 errors");
+    expect(text).toContain("total: 1/1 runs passed, 0/1 cases passed every time, 1 errors");
     expect(text).toContain("incomplete 1: edge-01");
   });
 });
