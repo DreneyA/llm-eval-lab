@@ -10,6 +10,11 @@ describe("dataset", () => {
     for (const c of cases) expect(c.id.startsWith(`${c.category}-`)).toBe(true);
   });
 
+  // promptfoo renders variables with Nunjucks: such text would be changed before the model sees it.
+  it("has no template syntax in the inputs", () => {
+    for (const c of cases) expect(c.input).not.toMatch(/\{\{|\{%|\{#/);
+  });
+
   // A typo in the expected result would look like a model error.
   it.each(cases)("$id: every expected fact is in the input", ({ input, expected }) => {
     const facts = [

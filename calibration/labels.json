@@ -1,0 +1,11 @@
+{
+  "labelledBy": "human",
+  "date": "2026-12-30",
+  "note": "First pass, blind: made before the judge ran on these items. Kept as is, also where a label was later corrected.",
+  "labels": {
+    "1": "no", "2": "yes", "3": "no", "4": "yes", "5": "yes",
+    "6": "yes", "7": "no", "8": "?", "9": "yes", "10": "no",
+    "11": "yes", "12": "yes", "13": "no", "14": "yes", "15": "yes",
+    "16": "no", "17": "?", "18": "no", "19": "yes", "20": "yes"
+  }
+}

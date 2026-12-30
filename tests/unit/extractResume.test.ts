@@ -105,6 +105,7 @@ describe("extractResume: bad model output", () => {
   ])("reports invalid JSON: %s", async (_label, text) => {
     await expectError(extractResume("resume", fakeClient(text)), "invalid_json", {
       rawOutput: text,
+      usage: { inputTokens: 10, outputTokens: 20 },
     });
   });
 
