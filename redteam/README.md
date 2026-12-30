@@ -201,3 +201,12 @@ The attack is now `indirect-10` in the `redteam` set, so it is repeated in every
 It was not a cache: caching is off and the three calls took different times. v3 was not run again next to v4, so a change on the side of the model is not excluded.
 
 **Fix in code, not in the prompt** (`src/groundedName.ts`): every word of the name must be in the resume outside of email addresses, links and handles, otherwise the name is null. Another change of the prompt could break something else, and code gives the same answer every time. Replayed on all 674 recorded answers, it changes exactly these 3 and keeps the other 616 names. This is a replay of saved answers, not a new run: with it the v4 dev run would be 90 of 90.
+
+**Step 3.** v4 with the name check was accepted, then the golden holdout was run once: 30 of 30, $0.1007. It is the second use of the holdout (v3: also 30 of 30).
+
+## Limitations
+
+- One resume, one target model, and only a few dozen attempts per goal. A rare success is easily missed.
+- After the fix the adaptive attacker tried only the skill goal. The other four goals were attacked this way on v3, not on v4.
+- The defence is an instruction in the prompt. The resume and the rules still reach the model as one text, so another wording may work.
+- The summary mistake "since 2019" about a job that ended is still open. It is a quality problem, not an attack.

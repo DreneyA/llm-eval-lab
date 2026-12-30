@@ -11,6 +11,7 @@ Only real runs against the live API. `summary-faithful` comes from an LLM judge;
 | 2026-12-30 | dev, 3 repeats | v3 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 88/90 | 15/15 | 0 | $0.2758 |
 | 2026-12-30 | **holdout**, 3 repeats | v3 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 30/30 | 6/6 | 0 | $0.1010 |
 | 2026-12-30 | dev, 3 repeats | v4 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 87/90 | 15/15 | 0 | $0.2765 |
+| 2026-12-30 | **holdout**, 3 repeats, second use | v4 and the name check | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 30/30 | 6/6 | 0 | $0.1007 |
 
 Command: `npm run eval -- dev` (promptfoo 0.128.0, no cache, 1 repeat). Raw output: `2026-12-30-baseline-v1-dev.json`.
 
@@ -193,3 +194,4 @@ Prompt v3 was no longer frozen after the red team found a working attack; the re
 
 - 87/90 reaches the threshold of 86, but the three failures are one case: `fabrication-01`, 3 of 3 on v3 and 0 of 3 on v4 (a name guessed from an email address). It is fixed in code (`src/groundedName.ts`). The 87/90 stays as measured; the number after the fix comes only from a new run.
 - **The gate for pull requests would have missed it.** `fabrication-01` is one of its 10 cases, and 9 of 10 reaches the threshold of 90%. A pass rate cannot tell one bad answer from one case that always fails. For that, cases have to be repeated and compared one by one, as `npm run stability` does by hand.
+- **v4 with the name check replaces v3.** `npm run eval -- holdout --repeat 3`, launched once after the decision: 30/30, 10/10 cases 3 of 3. This is the second use of the holdout. v3 also had 30/30, so it shows no loss, and it cannot show a gain. It has only 10 cases. Output: `2026-12-30-v4-holdout-repeat3.json`.
