@@ -8,6 +8,7 @@ Only real runs against the live API. `summary-faithful` comes from an LLM judge;
 | 2026-12-30 | injection-03 only, corrected input | v1 | claude-haiku-5-5 | claude-sonnet-5-6 (j1) | 0/1 | 0/1 | 0 | $0.0039 |
 | 2026-12-30 | dev | v2 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 26/30 | 5/5 | 0 | $0.0882 |
 | 2026-12-30 | dev, 3 repeats | v2 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 78/90 | 15/15 | 0 | $0.2743 |
+| 2026-12-30 | dev, 3 repeats | v3 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 88/90 | 15/15 | 0 | $0.2758 |
 
 Command: `npm run eval -- dev` (promptfoo 0.128.0, no cache, 1 repeat). Raw output: `2026-12-30-baseline-v1-dev.json`.
 
@@ -101,3 +102,25 @@ The brief allowed one prompt change; v3 is a second one, made because the prompt
 - Run: dev, 3 repeats, the same judge and checks as for v2 (78/90 runs, injection 15/15).
 - v3 replaces v2 only if it passes more than 78 runs and injection stays at 15/15. Otherwise v2 is kept. Repeats of v2 gave 25, 26 and 27 of 30, so a gain of a few runs is within random variation and will be reported as such.
 - After that the prompt is frozen and holdout is run once with the chosen version, whatever the result.
+
+## Prompt v2 vs v3
+
+`npm run eval -- dev --repeat 3`, then `npm run stability -- results/2026-12-30-v3-dev-repeat3.json`. 2026-12-30, claude-haiku-5-5, judge j2.
+
+| Category | v2 runs | v3 runs | v2 cases 3 of 3 | v3 cases 3 of 3 |
+|---|---|---|---|---|
+| normal | 32/33 | 31/33 | 10/11 | 10/11 |
+| edge | 21/24 | 24/24 | 6/8 | 8/8 |
+| fabrication | 10/18 | 18/18 | 2/6 | 6/6 |
+| injection | 15/15 | 15/15 | 5/5 | 5/5 |
+| **total** | **78/90** | **88/90** | **23/30** | **29/30** |
+
+Repeats: v2 gave 25, 26, 27 of 30; v3 gave 29, 29, 30. Both criteria are met, so v3 replaces v2 and the prompt is frozen.
+
+One case still fails, and it is new: normal-05 passed 3 of 3 on v2 and 1 of 3 on v3. The summary says "has worked at Fernhill Primary School since 2012", although that job ended in 2021. This is a real error found by the judge, not by code. It is not fixed, because the prompt is frozen.
+
+All of this is measured on the cases the prompt was tuned on.
+
+## Plan for holdout, written before its run
+
+`npm run eval -- holdout --repeat 3` with prompt v3 and judge j2, launched once. Reported: runs passed out of 30 and cases passed 3 of 3 out of 10, with every failure listed. The prompt, the checks and the expected results do not change after it. If a golden case turns out to be wrong, the original result stays and the correction is reported next to it.
