@@ -1,15 +1,18 @@
-// Usage: npm run eval -- <dev|holdout> [promptfoo flags, e.g. --repeat 3]
+// Usage: npm run eval -- <suite> [promptfoo flags, e.g. --repeat 3]
+// Suites and their thresholds are in evals/suites.ts.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
-import { loadGolden } from "../evals/dataset.ts";
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import type { OutputFile } from "promptfoo";
+import { verdict } from "../evals/gate.ts";
 import { JUDGE_MODEL } from "../evals/judge.ts";
 import { hasPrice } from "../evals/pricing.ts";
 import { summarize } from "../evals/report.ts";
+import { isSuite, SUITES } from "../evals/suites.ts";
 import { DEFAULT_MODEL } from "../src/modelClient.ts";
 
-const [split, ...flags] = process.argv.slice(2);
-if (split !== "dev" && split !== "holdout") {
-  console.error("Usage: npm run eval -- <dev|holdout> [promptfoo flags]");
+const [suite, ...flags] = process.argv.slice(2);
+if (!isSuite(suite)) {
+  console.error(`Usage: npm run eval -- <${Object.keys(SUITES).join("|")}> [promptfoo flags]`);
   process.exit(2);
 }
 if (!process.env["ANTHROPIC_API_KEY"]) {
@@ -31,7 +34,8 @@ if (!hasPrice(model)) {
 const MAX_EXTRACTION_USD = 0.0015;
 const MAX_JUDGE_USD = 0.012;
 const repeat = Number(/--repeat[= ](\d+)/.exec(flags.join(" "))?.[1] ?? 1);
-const cases = loadGolden(split);
+const { threshold, cases: loadCases } = SUITES[suite];
+const cases = loadCases();
 const extractions = cases.length * repeat;
 const judgements = cases.filter((c) => c.summary === "present").length * repeat;
 const estimate = extractions * MAX_EXTRACTION_USD + judgements * MAX_JUDGE_USD;
@@ -41,12 +45,12 @@ console.log(
 
 mkdirSync("results/local", { recursive: true });
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-const output = `results/local/${stamp}-${split}.json`;
+const output = `results/local/${stamp}-${suite}`;
 
 const PROMPTFOO = "node_modules/promptfoo/dist/src/entrypoint.js";
 const run = spawnSync(
   process.execPath,
-  [PROMPTFOO, "eval", "-c", `evals/configs/${split}.ts`, "--no-cache", "--no-share", "--no-table", "-o", output, ...flags],
+  [PROMPTFOO, "eval", "-c", `evals/configs/${suite}.ts`, "--no-cache", "--no-share", "--no-table", "-o", `${output}.json`, `${output}.html`, ...flags],
   {
     stdio: "inherit",
     env: {
@@ -54,11 +58,23 @@ const run = spawnSync(
       PROMPTFOO_DISABLE_TELEMETRY: "1",
       PROMPTFOO_DISABLE_UPDATE: "1",
       PROMPTFOO_DISABLE_SHARING: "1",
+      // The same gate locally and in CI; a value from the shell cannot lower it.
+      PROMPTFOO_PASS_RATE_THRESHOLD: String(threshold),
+      PROMPTFOO_FAILED_TEST_EXIT_CODE: "100",
     },
   },
 );
 
-if (existsSync(output)) {
-  console.log(`\n${summarize(JSON.parse(readFileSync(output, "utf8")))}\nsaved: ${output}`);
-}
-process.exitCode = run.status ?? 1;
+const file = existsSync(`${output}.json`)
+  ? (JSON.parse(readFileSync(`${output}.json`, "utf8")) as OutputFile)
+  : undefined;
+// A filter changes the number of cases, so the count is checked only without one.
+const isFiltered = flags.some((flag) => flag.startsWith("--filter") || flag === "-n");
+const { exitCode, message } = verdict(run.status, file, threshold, isFiltered ? undefined : extractions);
+const report = [...(file ? [summarize(file)] : []), message].join("\n");
+console.log(`\n${report}\nsaved: ${output}.json and .html`);
+
+// On GitHub Actions the same text is shown on the page of the run.
+const summaryFile = process.env["GITHUB_STEP_SUMMARY"];
+if (summaryFile) appendFileSync(summaryFile, `### ${suite}\n\n\`\`\`text\n${report}\n\`\`\`\n`);
+process.exitCode = exitCode;
