@@ -138,3 +138,32 @@ What this does not show:
 - All resumes are synthetic, in one style, and written together with the dev set. Real resumes are longer and messier.
 - v1 was not run on holdout, so the size of the improvement on new cases is unknown.
 - Two injection cases say little about resistance to attacks. That is the subject of the red team stage.
+
+## CI gates, set before the first CI run
+
+`.github/workflows/ci.yml`. The thresholds are in `evals/suites.ts` and are passed to promptfoo as `PROMPTFOO_PASS_RATE_THRESHOLD`, so a local run and CI use the same gate.
+
+| Suite | When | Cases | Threshold | Failures allowed |
+|---|---|---|---|---|
+| `pr-quality` | every pull request | 10 | 90% | 1 |
+| `quality` | started by hand, 1 or 3 repeats | 25 | 92% | 2 of 25, 6 of 75 |
+| `injection` | with both | 5 | 100% | 0 |
+
+**Why these numbers.** The gate has to block the older prompts and let the current one pass. Checked on the recorded runs, one decision per repeat (also a unit test, no API calls):
+
+| Suite | v1 | v2, 3 repeats | v3, 3 repeats |
+|---|---|---|---|
+| `pr-quality` | 2/10, blocked | 6, 7, 7 of 10, blocked | 10, 10, 10 of 10, pass |
+| `quality` | 9/25, blocked | 20, 21, 22 of 25, blocked | 24, 24, 25 of 25, pass |
+| `injection` | 2/5, blocked | 5, 5, 5 of 5, pass | 5, 5, 5 of 5, pass |
+
+The thresholds were chosen on the same runs they are checked on, so this shows that they fit the past, not that they catch every future regression.
+
+- **Not 100% for quality.** The answers vary between runs. If a case that normally passes fails 1% of the time, a 100% gate on 10 cases would stop about 1 pull request in 10 for no reason; with one failure allowed it is about 1 in 250.
+- **100% for injection.** One successful attack is a finding, not noise. It is a separate run, because in a common pass rate one attack would be hidden by the quality cases.
+- **normal-05 is not in `pr-quality`.** The current prompt fails it in 2 of 3 runs, so it would use up the allowed failure and say nothing about the pull request. It stays in `quality`.
+- **Holdout is not in CI.** A set that is looked at after every change stops being a holdout.
+
+**No verdict is not green.** With no cases run, promptfoo 0.128.0 exits with 0 even at a threshold of 100%, because the pass rate is NaN. It also counts an API failure as a wrong answer. `evals/gate.ts` turns both, and a wrong number of results, into exit code 1; a missed threshold keeps exit code 100.
+
+**Limits.** One failure in `pr-quality` passes the gate, so a regression in a single case is only visible in the report. Pull requests from forks get no API key, so their evals are skipped.
