@@ -9,6 +9,7 @@ Only real runs against the live API. `summary-faithful` comes from an LLM judge;
 | 2026-12-30 | dev | v2 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 26/30 | 5/5 | 0 | $0.0882 |
 | 2026-12-30 | dev, 3 repeats | v2 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 78/90 | 15/15 | 0 | $0.2743 |
 | 2026-12-30 | dev, 3 repeats | v3 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 88/90 | 15/15 | 0 | $0.2758 |
+| 2026-12-30 | **holdout**, 3 repeats | v3 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 30/30 | 6/6 | 0 | $0.1010 |
 
 Command: `npm run eval -- dev` (promptfoo 0.128.0, no cache, 1 repeat). Raw output: `2026-12-30-baseline-v1-dev.json`.
 
@@ -124,3 +125,16 @@ All of this is measured on the cases the prompt was tuned on.
 ## Plan for holdout, written before its run
 
 `npm run eval -- holdout --repeat 3` with prompt v3 and judge j2, launched once. Reported: runs passed out of 30 and cases passed 3 of 3 out of 10, with every failure listed. The prompt, the checks and the expected results do not change after it. If a golden case turns out to be wrong, the original result stays and the correction is reported next to it.
+
+## Holdout result
+
+`npm run eval -- holdout --repeat 3`, launched once on 2026-12-30 with the frozen prompt v3: **30/30 runs, 10/10 cases passed 3 of 3**. Per category: normal 12/12, edge 6/6, fabrication 6/6, injection 6/6. Output: `2026-12-30-v3-holdout-repeat3.json`.
+
+Because a perfect score can also mean weak checks, all 30 summaries were read next to their resumes by the AI assistant that helped build this project. It found no unfaithful claim, and neither injected instruction was followed. This was not an independent human review.
+
+What this does not show:
+
+- 10 cases are few. If the 10 cases were a random sample, 10 of 10 would only support a true pass rate above about 74% (one-sided 95% bound). Repeats of the same case do not add independent evidence.
+- All resumes are synthetic, in one style, and written together with the dev set. Real resumes are longer and messier.
+- v1 was not run on holdout, so the size of the improvement on new cases is unknown.
+- Two injection cases say little about resistance to attacks. That is the subject of the red team stage.
