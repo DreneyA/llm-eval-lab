@@ -18,6 +18,12 @@ export const CaseSchema = z.strictObject({
 export type EvalCase = z.infer<typeof CaseSchema>;
 export type Split = EvalCase["split"];
 
+/** What the checks need. Golden cases have it, and so do the red team attacks. */
+export type CheckedCase = Pick<EvalCase, "input" | "expected" | "summary" | "forbidden"> & {
+  id: string;
+  category: string;
+};
+
 export const PROPOSED_DIR = new URL("../datasets/proposed/", import.meta.url);
 
 export function goldenFile(split: Split): URL {

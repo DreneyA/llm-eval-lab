@@ -1,12 +1,12 @@
 import type { Assertion, TestCase, UnifiedConfig } from "promptfoo";
 import { FIELDS } from "./checks.ts";
-import type { EvalCase } from "./dataset.ts";
+import type { CheckedCase } from "./dataset.ts";
 import { JUDGE_TEMPLATE, JUDGE_VERSION } from "./judge.ts";
 import { SUITES, type SuiteName } from "./suites.ts";
 
 const CHECKS = "file://../checks.ts";
 
-export function assertions(c: EvalCase): Assertion[] {
+export function assertions(c: CheckedCase): Assertion[] {
   const checks: Assertion[] = [
     { type: "javascript", value: `${CHECKS}:schema`, metric: "schema" },
     ...FIELDS.map(
@@ -60,7 +60,7 @@ export function buildConfig(suite: SuiteName): Partial<UnifiedConfig> {
       (c): TestCase => ({
         description: c.id,
         vars: { resume: c.input },
-        metadata: { id: c.id, category: c.category, split: c.split },
+        metadata: { id: c.id, category: c.category },
         assert: assertions(c),
       }),
     ),

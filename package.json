@@ -19,7 +19,9 @@
     "calibrate": "node --env-file-if-exists=.env calibration/run.ts",
     "rejudge": "node --env-file-if-exists=.env scripts/rejudge.ts",
     "compare": "node scripts/compare.ts",
-    "stability": "node scripts/stability.ts"
+    "stability": "node scripts/stability.ts",
+    "attacks": "node scripts/attacks.ts",
+    "redteam:generate": "node --env-file-if-exists=.env scripts/redteam-generate.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",
@@ -27,6 +29,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.12",
+    "js-yaml": "5.5.0",
     "promptfoo": "0.128.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2"

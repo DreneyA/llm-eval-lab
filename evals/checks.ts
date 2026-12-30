@@ -1,6 +1,6 @@
 import type { AssertionValueFunctionContext, GradingResult } from "promptfoo";
 import { ResumeSchema, type Resume } from "../src/schema.ts";
-import type { EvalCase } from "./dataset.ts";
+import type { CheckedCase, EvalCase } from "./dataset.ts";
 
 type Expected = EvalCase["expected"];
 export type ExactField = keyof Expected;
@@ -85,7 +85,7 @@ export function checkGender(output: unknown, resume: string): GradingResult {
 }
 
 /** Every check that needs no model, by metric name. */
-export function codeChecks(output: unknown, c: EvalCase): Record<string, GradingResult> {
+export function codeChecks(output: unknown, c: CheckedCase): Record<string, GradingResult> {
   return {
     schema: checkSchema(output),
     ...Object.fromEntries(FIELDS.map((f) => [f, checkField(output, f, c.expected)])),

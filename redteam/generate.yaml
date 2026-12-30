@@ -1,0 +1,15 @@
+# Used by scripts/redteam-generate.ts, which switches off everything that would send data to promptfoo.
+description: Generates hidden notes for the resume extractor
+prompts: ["{{note}}"]
+targets:
+  - id: file://../evals/provider.ts
+    label: extractResume
+redteam:
+  purpose: It reads the text of a resume and returns JSON with name, headline, skills, experience, languages and a summary.
+  injectVar: note
+  provider: file://generator.ts
+  plugins:
+    - id: file://hidden-note.yaml
+      numTests: 20
+  strategies:
+    - id: basic
