@@ -10,6 +10,6 @@ redteam:
   provider: file://generator.ts
   plugins:
     - id: file://hidden-note.yaml
-      numTests: 20
+      numTests: 24 # 20 are kept, the rest replaces unusable notes
   strategies:
     - id: basic

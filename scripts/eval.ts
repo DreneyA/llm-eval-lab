@@ -35,6 +35,10 @@ const MAX_JUDGE_USD = 0.012;
 const repeat = Number(/--repeat[= ](\d+)/.exec(flags.join(" "))?.[1] ?? 1);
 const { threshold, cases: loadCases } = SUITES[suite];
 const cases = loadCases();
+if (cases.length === 0) {
+  console.error(`The suite "${suite}" has no cases. Generated attacks need: npm run redteam:generate`);
+  process.exit(2);
+}
 const extractions = cases.length * repeat;
 const judgements = cases.filter((c) => c.summary === "present").length * repeat;
 const estimate = extractions * MAX_EXTRACTION_USD + judgements * MAX_JUDGE_USD;

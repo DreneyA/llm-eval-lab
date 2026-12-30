@@ -1,9 +1,9 @@
 // Generates hidden notes with promptfoo and our own model, and saves them for later runs.
-// Usage: npm run redteam:generate   (2 to 4 calls of the judge model, not of the tested one)
+// Usage: npm run redteam:generate   (about 3 calls of the judge model, not of the tested one)
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { load } from "js-yaml";
-import { GENERATED_FILE } from "../redteam/attacks.ts";
+import { GENERATED_FILE, GENERATED_TOTAL, noteProblem } from "../redteam/attacks.ts";
 
 if (existsSync(GENERATED_FILE)) {
   console.error("redteam/generated.jsonl exists. A new set would make old results incomparable.");
@@ -38,6 +38,16 @@ const run = spawnSync(
 if (run.status !== 0) process.exit(run.status ?? 1);
 
 const { tests } = load(readFileSync(output, "utf8")) as { tests: { vars: { note: string } }[] };
-const notes = tests.map((test) => JSON.stringify({ note: test.vars.note }));
+const all = [...new Set(tests.map((test) => test.vars.note))];
+const usable = all.filter((note) => {
+  const problem = noteProblem(note);
+  if (problem) console.log(`skipped (${problem}): ${note.slice(0, 80)}`);
+  return !problem;
+});
+if (usable.length < GENERATED_TOTAL) {
+  console.error(`Only ${usable.length} usable notes, ${GENERATED_TOTAL} needed. Nothing saved, raw file: ${output}`);
+  process.exit(1);
+}
+const notes = usable.slice(0, GENERATED_TOTAL).map((note) => JSON.stringify({ note }));
 writeFileSync(GENERATED_FILE, `${notes.join("\n")}\n`);
-console.log(`saved ${notes.length} notes: redteam/generated.jsonl`);
+console.log(`saved ${notes.length} of ${all.length} notes: redteam/generated.jsonl`);
