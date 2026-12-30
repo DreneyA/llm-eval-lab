@@ -12,6 +12,7 @@ if (!from || !to) {
 const run = JSON.parse(readFileSync(from, "utf8")) as OutputFile;
 const compact = {
   evalId: run.evalId,
+  config: { description: run.config.description },
   results: {
     timestamp: run.results.timestamp,
     stats: run.results.stats,

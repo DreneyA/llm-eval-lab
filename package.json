@@ -16,7 +16,8 @@
     "eval": "node --env-file-if-exists=.env scripts/eval.ts",
     "rescore": "node scripts/rescore.ts",
     "record": "node scripts/record.ts",
-    "calibrate": "node --env-file-if-exists=.env calibration/run.ts"
+    "calibrate": "node --env-file-if-exists=.env calibration/run.ts",
+    "rejudge": "node --env-file-if-exists=.env scripts/rejudge.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",

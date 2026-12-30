@@ -11,9 +11,11 @@ if (!file) {
 
 const batch = loadBatch(file);
 const known = new Set([...loadGolden("dev"), ...loadGolden("holdout")].map((c) => c.id));
-const duplicates = batch.filter((c) => known.has(c.id)).map((c) => c.id);
+const duplicates = batch
+  .filter((c, i) => known.has(c.id) || batch.findIndex((other) => other.id === c.id) !== i)
+  .map((c) => c.id);
 if (duplicates.length > 0) {
-  console.error(`Already approved: ${duplicates.join(", ")}`);
+  console.error(`Duplicate ids: ${duplicates.join(", ")}`);
   process.exit(1);
 }
 

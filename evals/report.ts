@@ -14,7 +14,8 @@ export function isError(row: Row): boolean {
 /** Pass / fail / error per category and per check, plus the full cost including the judge. */
 export function summarize(file: OutputFile): string {
   const rows = file.results.results;
-  const lines: string[] = [];
+  const providers = new Set(rows.map((row) => row.provider?.id));
+  const lines = [`${[...providers].join(", ")} | ${file.config?.description ?? ""}`];
 
   const categories = Map.groupBy(rows, (row) => String(row.testCase.metadata?.["category"]));
   for (const [category, group] of categories) {
@@ -22,6 +23,9 @@ export function summarize(file: OutputFile): string {
     const passed = group.filter((row) => row.success).length;
     lines.push(`${category}: ${passed}/${group.length} passed, ${errors} errors`);
   }
+
+  const errors = rows.filter(isError).length;
+  lines.push(`total: ${rows.filter((row) => row.success).length}/${rows.length} passed, ${errors} errors`);
 
   const failures = rows.flatMap((row) =>
     (row.gradingResult?.componentResults ?? [])

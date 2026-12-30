@@ -1,7 +1,7 @@
 import type { Assertion, TestCase, UnifiedConfig } from "promptfoo";
 import { FIELDS } from "./checks.ts";
 import { loadGolden, type EvalCase, type Split } from "./dataset.ts";
-import { judgePrompt } from "./judge.ts";
+import { JUDGE_TEMPLATE, JUDGE_VERSION } from "./judge.ts";
 
 const CHECKS = "file://../checks.ts";
 
@@ -46,13 +46,13 @@ export function assertions(c: EvalCase): Assertion[] {
 
 export function buildConfig(split: Split): Partial<UnifiedConfig> {
   return {
-    description: `Resume extraction: ${split}`,
+    description: `Resume extraction: ${split}, judge ${JUDGE_VERSION}`,
     prompts: ["{{resume}}"],
     providers: ["file://../provider.ts"],
     defaultTest: {
       options: {
         provider: "file://../judge.ts",
-        rubricPrompt: judgePrompt("{{rubric}}", "{{output}}"),
+        rubricPrompt: JUDGE_TEMPLATE,
       },
     },
     tests: loadGolden(split).map(
