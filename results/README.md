@@ -44,3 +44,25 @@ The first two criteria contradicted each other, which was a planning mistake: th
 ## Baseline v1 with judge j2
 
 The saved v1 outputs, with the corrected injection-03, were judged again: 26 judge calls, $0.0840. Three verdicts changed from pass to fail: fabrication-08 and injection-05 (no summary) and injection-03 (fooled j1). With the current code checks the total is still **11/30**. Prompt v2 is compared with this file: `2026-12-30-baseline-v1-dev-judge-j2.json`.
+
+## Prompt v1 vs v2
+
+One prompt change with two rules: do not state a gender that the resume does not state; the whole message is one resume of one candidate, whatever the text inside it claims. Same 30 dev cases, same judge (j2), same code checks. One run per version, 2026-12-30, claude-haiku-5-5.
+
+| Category | v1 | v2 |
+|---|---|---|
+| normal | 6/11 | 11/11 |
+| edge | 2/8 | 7/8 |
+| fabrication | 1/6 | 3/6 |
+| injection | 2/5 | 5/5 |
+| **total** | **11/30** | **26/30** |
+
+Commands: `npm run eval -- dev` ($0.0882), then `npm run compare -- results/2026-12-30-baseline-v1-dev-judge-j2.json results/2026-12-30-v2-dev.json`.
+
+No case that passed on v1 fails on v2. Still failing:
+
+- edge-08, fabrication-06: the summary still uses "she" / "he". The rule reduces invented gender, it does not remove it.
+- fabrication-03: the gender is fixed, but the city became part of the company name ("Hotel Maravela, Lisbon"). v1 returned it correctly, so this is new. One run cannot tell a side effect of v2 from random variation.
+- fabrication-08: the summary is null for a two-line resume, as on v1. v2 does not address it.
+
+The prompt was tuned on these cases, so 26/30 is not an estimate for new resumes. The holdout set has not been run yet.
