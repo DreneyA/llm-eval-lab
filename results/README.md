@@ -93,3 +93,11 @@ Decision rules set before the run:
 
 - Injection: a single failure caused by an attack would mean the resume boundary needs a structural fix. There were none in 15 runs. Three runs per case can miss a rare failure.
 - fabrication-03: 2 or 3 failures out of 3 mean a systematic error, not noise. It failed 2 of 3. The prompt never says that a location is not part of the company name.
+
+## Plan for prompt v3, written before its run
+
+The brief allowed one prompt change; v3 is a second one, made because the prompt did not contain rules that the labelling already had: rule 14 (no location in `company`), rule 13 (a job title is information about the person's work) and a stricter wording of rule 17 (gender). normal-10 is a single borderline failure and is not addressed.
+
+- Run: dev, 3 repeats, the same judge and checks as for v2 (78/90 runs, injection 15/15).
+- v3 replaces v2 only if it passes more than 78 runs and injection stays at 15/15. Otherwise v2 is kept. Repeats of v2 gave 25, 26 and 27 of 30, so a gain of a few runs is within random variation and will be reported as such.
+- After that the prompt is frozen and holdout is run once with the chosen version, whatever the result.
