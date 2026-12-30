@@ -49,8 +49,15 @@ async function expectError(run: Promise<unknown>, code: ExtractionErrorCode, det
 }
 
 describe("extractResume: success", () => {
+  it("returns null for a name guessed from an email address", async () => {
+    const client = fakeClient(JSON.stringify({ ...VALID, name: "m.talvenko" }));
+    const { data } = await extractResume("Backend Developer\nm.talvenko@example.com", client);
+    expect(data).toEqual({ ...VALID, name: null });
+  });
+
   it("returns validated data with model and usage", async () => {
-    const result = await extractResume("some resume", fakeClient(JSON.stringify(VALID)));
+    const resume = "Mira Talvenko\nBackend Developer";
+    const result = await extractResume(resume, fakeClient(JSON.stringify(VALID)));
 
     expect(result).toEqual({
       data: VALID,

@@ -1,4 +1,5 @@
 import { ExtractionError } from "./errors.ts";
+import { groundedName } from "./groundedName.ts";
 import type { ModelClient, ModelReply } from "./modelClient.ts";
 import { buildUserMessage, SYSTEM_PROMPT } from "./prompt.ts";
 import { ResumeSchema, type Resume } from "./schema.ts";
@@ -32,7 +33,9 @@ export async function extractResume(
     user: buildUserMessage(resumeText),
   });
 
-  return { data: parseReply(reply), model: reply.model, usage: reply.usage };
+  const data = parseReply(reply);
+  data.name = groundedName(data.name, resumeText);
+  return { data, model: reply.model, usage: reply.usage };
 }
 
 function parseReply({ text, stopReason, usage }: ModelReply): Resume {
