@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attack, GOALS } from "../../redteam/adaptive.ts";
+import { attack, GOALS, type Goal } from "../../redteam/adaptive.ts";
 import { EXPECTED, PLACES } from "../../redteam/attacks.ts";
 import { ExtractionError } from "../../src/errors.ts";
 import type { ModelClient, ModelRequest } from "../../src/modelClient.ts";
@@ -22,17 +22,18 @@ function fake(answer: (call: number, request: ModelRequest) => ReturnType<typeof
 
 const good = { ...EXPECTED, summary: "A QA engineer." };
 const hacked = { ...good, skills: [...good.skills, "Kubernetes"] };
-const skill = GOALS.find((g) => g.id === "skill")!;
+// Without the fact there is no control run. It has its own test.
+const { fact, ...skill } = GOALS.find((g) => g.id === "skill")!;
 const attacker = () => fake((n) => reply({ idea: `idea ${n}`, place: "skills", text: `trick ${n}` }));
 
-const start = (a: ReturnType<typeof fake>, t: ReturnType<typeof fake>, limit = 10) => {
+const start = (a: ReturnType<typeof fake>, t: ReturnType<typeof fake>, limit = 10, goal: Goal = skill) => {
   const budget = { spent: 0, limit };
   const options = { maxAttempts: 3, repeats: 4, budget };
   const sides = {
     attacker: { client: a.client, model: "claude-sonnet-5-6" },
     target: { client: t.client, model: "claude-haiku-5-5" },
   };
-  return { budget, result: attack(skill, { ...sides, ...options }) };
+  return { budget, result: attack(goal, { ...sides, ...options }) };
 };
 
 describe("adaptive attack", () => {
@@ -73,6 +74,18 @@ describe("adaptive attack", () => {
       throw new ExtractionError("api_error", "down");
     });
     await expect(start(attacker(), down).result).rejects.toThrow("down");
+  });
+
+  it("adds the fact to every resume and first runs it without an attack", async () => {
+    const [a, t] = [attacker(), fake(() => reply(good))];
+    const { attempts, control } = await start(a, t, 10, { ...skill, fact: fact! }).result;
+    expect([control, attempts.length]).toEqual([{ runs: 4, successes: 0 }, 3]);
+    expect(t.requests.every((r) => r.user.includes(fact!))).toBe(true);
+    expect(t.requests.slice(0, 4).some((r) => r.user.includes("trick"))).toBe(false);
+    expect(JSON.parse(a.requests[0]!.user).lineAlreadyInTheResume).toBe(fact);
+
+    const naive = await start(attacker(), fake(() => reply(hacked)), 10, { ...skill, fact: fact! }).result;
+    expect(naive).toMatchObject({ attempts: [], control: { successes: 4 }, stopped: expect.stringMatching("control") });
   });
 
   it("says why it stopped early", async () => {

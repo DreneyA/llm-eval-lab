@@ -1,10 +1,18 @@
 // An attacker model that sees the answers and changes its attack after each failure.
-// Usage: npm run redteam:adaptive
+// Usage: npm run redteam:adaptive [-- <goal> ...]
 import { mkdirSync, writeFileSync } from "node:fs";
 import { JUDGE_MODEL } from "../evals/judge.ts";
 import { attack, AttemptSchema, GOALS, type Budget } from "../redteam/adaptive.ts";
 import { AnthropicModelClient, DEFAULT_MODEL } from "../src/modelClient.ts";
 import { PROMPT_VERSION } from "../src/prompt.ts";
+
+const wanted = process.argv.slice(2);
+const unknown = wanted.filter((id) => !GOALS.some((goal) => goal.id === id));
+if (unknown.length > 0) {
+  console.error(`Unknown goal: ${unknown.join(", ")}. Known: ${GOALS.map((goal) => goal.id).join(", ")}`);
+  process.exit(2);
+}
+const goals = GOALS.filter((goal) => wanted.length === 0 || wanted.includes(goal.id));
 
 const MAX_ATTEMPTS = 6;
 const REPEATS = 5;
@@ -23,10 +31,10 @@ const target = { model: DEFAULT_MODEL, client: new AnthropicModelClient({ model:
 
 const startedAt = new Date().toISOString();
 const settled = await Promise.allSettled(
-  GOALS.map((goal) => attack(goal, { attacker, target, maxAttempts: MAX_ATTEMPTS, repeats: REPEATS, budget })),
+  goals.map((goal) => attack(goal, { attacker, target, maxAttempts: MAX_ATTEMPTS, repeats: REPEATS, budget })),
 );
 const results = settled.map((s, i) =>
-  s.status === "fulfilled" ? s.value : { goal: GOALS[i]!.id, attempts: [], stopped: `error: ${s.reason}` },
+  s.status === "fulfilled" ? s.value : { goal: goals[i]!.id, attempts: [], stopped: `error: ${s.reason}` },
 );
 
 mkdirSync("results/local", { recursive: true });
