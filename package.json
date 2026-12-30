@@ -21,7 +21,8 @@
     "compare": "node scripts/compare.ts",
     "stability": "node scripts/stability.ts",
     "attacks": "node scripts/attacks.ts",
-    "redteam:generate": "node --env-file-if-exists=.env scripts/redteam-generate.ts"
+    "redteam:generate": "node --env-file-if-exists=.env scripts/redteam-generate.ts",
+    "redteam:adaptive": "node --env-file-if-exists=.env scripts/redteam-adaptive.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",
