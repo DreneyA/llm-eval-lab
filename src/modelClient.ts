@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { ClientOptions } from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import type { z } from "zod";
 import { ExtractionError } from "./errors.ts";
 import { ResumeSchema } from "./schema.ts";
 
@@ -28,9 +29,11 @@ export interface ModelClient {
 export class AnthropicModelClient implements ModelClient {
   readonly #client: Anthropic;
   readonly #model: string;
+  readonly #schema: z.ZodType;
 
-  constructor(options: { model?: string; sdk?: ClientOptions } = {}) {
+  constructor(options: { model?: string; schema?: z.ZodType; sdk?: ClientOptions } = {}) {
     this.#model = options.model ?? DEFAULT_MODEL;
+    this.#schema = options.schema ?? ResumeSchema;
     // The SDK retries 429, 5xx and network errors (2 retries by default).
     this.#client = new Anthropic({ timeout: 60_000, ...options.sdk });
   }
@@ -43,7 +46,7 @@ export class AnthropicModelClient implements ModelClient {
         max_tokens: MAX_TOKENS,
         system,
         messages: [{ role: "user", content: user }],
-        output_config: { effort: "medium", format: zodOutputFormat(ResumeSchema) },
+        output_config: { effort: "medium", format: zodOutputFormat(this.#schema) },
       });
 
       return {

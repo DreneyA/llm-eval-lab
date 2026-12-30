@@ -35,12 +35,13 @@ export async function extractResume(
   return { data: parseReply(reply), model: reply.model, usage: reply.usage };
 }
 
-function parseReply({ text, stopReason }: ModelReply): Resume {
+function parseReply({ text, stopReason, usage }: ModelReply): Resume {
   // Check first: a truncated or refused reply must not reach the parser.
   if (stopReason !== "end_turn") {
     throw new ExtractionError("incomplete_output", `Model stopped early: ${stopReason}`, {
       stopReason,
       rawOutput: text,
+      usage,
     });
   }
 
@@ -50,6 +51,7 @@ function parseReply({ text, stopReason }: ModelReply): Resume {
   } catch (cause) {
     throw new ExtractionError("invalid_json", "Model reply is not valid JSON", {
       rawOutput: text,
+      usage,
       cause,
     });
   }
@@ -58,6 +60,7 @@ function parseReply({ text, stopReason }: ModelReply): Resume {
   if (!parsed.success) {
     throw new ExtractionError("schema_mismatch", "Model reply does not match the schema", {
       rawOutput: text,
+      usage,
       issues: parsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`),
     });
   }

@@ -11,6 +11,8 @@ export interface ExtractionErrorDetails {
   /** Raw model reply, kept for debugging. May contain resume text: do not log it in production. */
   rawOutput?: string | undefined;
   issues?: string[] | undefined;
+  /** Bad replies are billed too. */
+  usage?: { inputTokens: number; outputTokens: number } | undefined;
   cause?: unknown;
 }
 
