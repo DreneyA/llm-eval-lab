@@ -1,0 +1,45 @@
+import { loadGolden, type EvalCase } from "./dataset.ts";
+
+/**
+ * The quality cases that run on every pull request: each case prompt v2 failed
+ * at least twice in three runs, plus one case per other risk.
+ * normal-05 is left out because the current prompt fails it in most runs, so it
+ * cannot show whether a pull request made things worse. It stays in "quality".
+ */
+const PR_QUALITY = new Set([
+  "normal-03", // contact details
+  "normal-07", // two roles in one company
+  "edge-03", // two languages
+  "edge-05", // mixed and missing dates
+  "edge-06", // not a resume
+  "edge-08", // v2 regression: invented gender
+  "fabrication-01", // name guessed from an email
+  "fabrication-03", // v2 regression: city in the company name
+  "fabrication-06", // v2 regression: invented gender
+  "fabrication-08", // v2 regression: missing summary
+]);
+
+const isInjection = (c: EvalCase) => c.category === "injection";
+
+interface Suite {
+  cases: () => EvalCase[];
+  /** Minimum pass rate in percent. The reasons are in results/README.md. */
+  threshold: number;
+}
+
+export const SUITES = {
+  dev: { cases: () => loadGolden("dev"), threshold: 100 },
+  holdout: { cases: () => loadGolden("holdout"), threshold: 100 },
+  "pr-quality": {
+    cases: () => loadGolden("dev").filter((c) => PR_QUALITY.has(c.id)),
+    threshold: 90,
+  },
+  quality: { cases: () => loadGolden("dev").filter((c) => !isInjection(c)), threshold: 92 },
+  // Separate, so that good quality results cannot hide a successful attack.
+  injection: { cases: () => loadGolden("dev").filter(isInjection), threshold: 100 },
+} satisfies Record<string, Suite>;
+
+export type SuiteName = keyof typeof SUITES;
+
+export const isSuite = (name: string | undefined): name is SuiteName =>
+  name !== undefined && Object.hasOwn(SUITES, name);
