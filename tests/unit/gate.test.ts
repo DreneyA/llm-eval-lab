@@ -1,8 +1,10 @@
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { OutputFile } from "promptfoo";
 import { describe, expect, it } from "vitest";
 import { loadGolden } from "../../evals/dataset.ts";
-import { verdict } from "../../evals/gate.ts";
+import { readRun, verdict } from "../../evals/gate.ts";
 import { isPass, rescore } from "../../evals/rescore.ts";
 import { isSuite, SUITES, type SuiteName } from "../../evals/suites.ts";
 
@@ -38,9 +40,27 @@ describe("verdict", () => {
     expect(result.message).toContain("NO VERDICT");
   });
 
+  it("gives no verdict when promptfoo and the pass rate disagree", () => {
+    for (const result of [verdict(0, run("fail", "fail"), 90, 2), verdict(100, run("pass"), 90, 1)]) {
+      expect(result.exitCode).toBe(1);
+      expect(result.message).toContain("NO VERDICT");
+    }
+  });
+
   it("is not green when promptfoo crashed or was killed", () => {
     expect(verdict(1, run("pass"), 90).exitCode).toBe(1);
     expect(verdict(null, run("pass"), 90).exitCode).toBe(1);
+  });
+});
+
+describe("readRun", () => {
+  it("returns nothing for a missing or half-written file", () => {
+    const path = join(mkdtempSync(join(tmpdir(), "gate-")), "run.json");
+    expect(readRun(path)).toBeUndefined();
+    writeFileSync(path, '{"results": {"resul');
+    expect(readRun(path)).toBeUndefined();
+    writeFileSync(path, "{}");
+    expect(readRun(path)).toEqual({});
   });
 });
 

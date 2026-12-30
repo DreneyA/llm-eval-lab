@@ -164,6 +164,6 @@ The thresholds were chosen on the same runs they are checked on, so this shows t
 - **normal-05 is not in `pr-quality`.** The current prompt fails it in 2 of 3 runs, so it would use up the allowed failure and say nothing about the pull request. It stays in `quality`.
 - **Holdout is not in CI.** A set that is looked at after every change stops being a holdout.
 
-**No verdict is not green.** With no cases run, promptfoo 0.128.0 exits with 0 even at a threshold of 100%, because the pass rate is NaN. It also counts an API failure as a wrong answer. `evals/gate.ts` turns both, and a wrong number of results, into exit code 1; a missed threshold keeps exit code 100.
+**No verdict is not green.** With no cases run, promptfoo 0.128.0 exits with 0 even at a threshold of 100%, because the pass rate is NaN. It also counts an API failure as a wrong answer. `evals/gate.ts` turns both, and a wrong number of results, into exit code 1; a missed threshold keeps exit code 100. The gate also computes the pass rate itself and gives no verdict if promptfoo decided differently.
 
 **Limits.** One failure in `pr-quality` passes the gate, so a regression in a single case is only visible in the report. Pull requests from forks get no API key, so their evals are skipped.

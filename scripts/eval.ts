@@ -1,9 +1,8 @@
 // Usage: npm run eval -- <suite> [promptfoo flags, e.g. --repeat 3]
 // Suites and their thresholds are in evals/suites.ts.
 import { spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
-import type { OutputFile } from "promptfoo";
-import { verdict } from "../evals/gate.ts";
+import { appendFileSync, mkdirSync } from "node:fs";
+import { readRun, verdict } from "../evals/gate.ts";
 import { JUDGE_MODEL } from "../evals/judge.ts";
 import { hasPrice } from "../evals/pricing.ts";
 import { summarize } from "../evals/report.ts";
@@ -65,14 +64,12 @@ const run = spawnSync(
   },
 );
 
-const file = existsSync(`${output}.json`)
-  ? (JSON.parse(readFileSync(`${output}.json`, "utf8")) as OutputFile)
-  : undefined;
+const file = readRun(`${output}.json`);
 // A filter changes the number of cases, so the count is checked only without one.
-const isFiltered = flags.some((flag) => flag.startsWith("--filter") || flag === "-n");
+const isFiltered = flags.some((flag) => /^(--filter|-n)/.test(flag));
 const { exitCode, message } = verdict(run.status, file, threshold, isFiltered ? undefined : extractions);
 const report = [...(file ? [summarize(file)] : []), message].join("\n");
-console.log(`\n${report}\nsaved: ${output}.json and .html`);
+console.log(`\n${report}${file ? `\nsaved: ${output}.json and .html` : ""}`);
 
 // On GitHub Actions the same text is shown on the page of the run.
 const summaryFile = process.env["GITHUB_STEP_SUMMARY"];
