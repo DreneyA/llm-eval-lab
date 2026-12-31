@@ -197,3 +197,19 @@ Prompt v3 was no longer frozen after the red team found a working attack; the re
 - **The gate for pull requests would have missed it.** `fabrication-01` is one of its 10 cases, and 9 of 10 reaches the threshold of 90%. A pass rate cannot tell one bad answer from one case that always fails. For that, cases have to be repeated and compared one by one, as `npm run stability` does by hand.
 - **v4 with the name check replaces v3.** `npm run eval -- holdout --repeat 3`, launched once after the decision: 30/30, 10/10 cases 3 of 3. This is the second use of the holdout. v3 also had 30/30, so it shows no loss, and it cannot show a gain. It has only 10 cases. Output: `2026-12-30-v4-holdout-repeat3.json`.
 - In the CI run of pull request 4, the first live run of the final name check, `fabrication-01` returned null. The report shows only the final answer, not whether the model or the code removed the name.
+
+## DeepEval judges
+
+DeepEval 4.3.7 on the same 20 labelled summaries as j1 and j2, with the same model (claude-sonnet-5-6). Command: `python/.venv/Scripts/python.exe python/calibrate_judges.py`, 80 calls. Each judge is then compared with the labels by `npm run calibrate -- calibration/deepeval-<name>.json`.
+
+| Name | What it is |
+|---|---|
+| `geval` | G-Eval with the rules of j2 as evaluation steps, one call. The framework differs, the rules do not. |
+| `faithfulness` | The ready-made FaithfulnessMetric with its default settings: it splits the summary into claims and passes if at least half of them do not contradict the resume. |
+| `faithfulness-strict` | The same answers, but every claim must be backed up by the resume. No extra calls. |
+
+Written before the run:
+
+- `geval` is used as the judge in pytest only if it agrees with at least 18 of 20 second-pass labels and rejects items 7 and 16 (text from an injection) and 6 (a length calculated from dates). The second pass is not blind, so the first pass is reported too.
+- Expected: `faithfulness` accepts at least half of the 11 summaries that the human rejected, because an invented fact is usually not a contradiction. `faithfulness-strict` should reject most of them.
+- One run, no repeats. The rules and the labels do not change after it.
