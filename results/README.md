@@ -217,8 +217,11 @@ GitHub Actions, 2026-12-30 (UTC) unless the row says otherwise, claude-haiku-5-5
 | [Pull request 6](https://github.com/DreneyA/llm-eval-lab/actions/runs/52991358699), 2026-12-31 | v4 and the name check | 10/10 (threshold 90%) | 5/5 | passed | $0.0443 |
 | [Pull request 7](https://github.com/DreneyA/llm-eval-lab/actions/runs/52995917379), 2026-12-31, new gate | v4 and the name check | 30/30 (threshold 90%) | 18/18 | passed | $0.1402 |
 | [Pull request 8, rollback](https://github.com/DreneyA/llm-eval-lab/actions/runs/52995958339), 2026-12-31, new gate | v3 and the name check | 30/30 (threshold 90%) | 15/18 | **blocked** | $0.1377 |
+| [Pull request 7, last commit](https://github.com/DreneyA/llm-eval-lab/actions/runs/53001360836), 2026-12-31, new gate | v4 and the name check | 29/30 (threshold 90%) | 18/18 | passed | $0.1439 |
 
 Commands in the workflow: `npm run eval -- pr-quality --repeat 3` (or `quality`), then `npm run eval -- injection --repeat 3`; `--repeat 1` up to pull request 6. Outputs: `*-ci-*.json`.
+
+**The failure in 29/30** is `fabrication-03`, 1 of 3 runs: the summary says that the candidate welcomed guests in both jobs, while the resume says so about one. It is a real mistake of the function, and the same case failed 1 of 3 in the last dev run.
 
 **The deliberate regression.** [Pull request 3](https://github.com/DreneyA/llm-eval-lab/pull/3) replaced prompt v3 with v1 and was closed without merging. Typecheck and unit tests passed, because the code was correct; only the evals saw the difference. The result was predicted from the recorded v1 runs (2/10 and 2/5).
 
