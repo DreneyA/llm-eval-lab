@@ -10,7 +10,7 @@ python/.venv/Scripts/python.exe -m pytest python/tests            # free, 188 te
 python/.venv/Scripts/python.exe -m pytest python/tests -m paid -n 4   # 28 judge calls, about $0.10
 ```
 
-On Linux and macOS the interpreter is `python/.venv/bin/python`. The paid tests read `ANTHROPIC_API_KEY` from `.env` in the folder where they are started, so start them in the root of the repository. The Python tests do not run in CI.
+On Linux and macOS the interpreter is `python/.venv/bin/python`. The paid tests read `ANTHROPIC_API_KEY` from `.env` in the folder where they are started, so start them in the root of the repository. The free tests also run in CI, where only `requirements-test.txt` is installed; the paid ones do not.
 
 | File | Purpose |
 |---|---|
