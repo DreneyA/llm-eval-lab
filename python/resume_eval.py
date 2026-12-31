@@ -13,7 +13,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 ROOT = Path(__file__).resolve().parent.parent
-DEV_RUN = "2026-12-30-v4-dev-repeat3.json"
+DEV_RUN = "2026-12-31-v4-final-dev-repeat3.json"
 
 
 class Strict(BaseModel):

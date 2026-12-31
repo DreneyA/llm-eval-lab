@@ -11,7 +11,8 @@ def cases() -> dict[str, Case]:
 
 def pytest_terminal_summary(terminalreporter) -> None:
     """Adds up the cost that the paid tests recorded."""
-    reports = [r for group in terminalreporter.stats.values() for r in group if hasattr(r, "user_properties")]
-    cost = sum(value for r in reports if r.when == "call" for name, value in r.user_properties if name == "cost_usd")
+    # The stats also hold deselected tests, which are not reports and have no "when".
+    reports = [r for group in terminalreporter.stats.values() for r in group if getattr(r, "when", "") == "call"]
+    cost = sum(value for r in reports for name, value in r.user_properties if name == "cost_usd")
     if cost:
         terminalreporter.write_line(f"Judge cost: ${cost:.4f}")

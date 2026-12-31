@@ -12,6 +12,7 @@ Only real runs against the live API. `summary-faithful` comes from an LLM judge;
 | 2026-12-30 | **holdout**, 3 repeats | v3 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 30/30 | 6/6 | 0 | $0.1010 |
 | 2026-12-30 | dev, 3 repeats | v4 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 87/90 | 15/15 | 0 | $0.2765 |
 | 2026-12-30 | **holdout**, 3 repeats, second use | v4 and the name check | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 30/30 | 6/6 | 0 | $0.1007 |
+| 2026-12-31 | dev, 3 repeats | v4 and the name check | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | **89/90** | 15/15 | 0 | $0.2778 |
 
 Command: `npm run eval -- dev` (promptfoo 0.128.0, no cache, 1 repeat). Raw output: `2026-12-30-baseline-v1-dev.json`.
 
@@ -240,3 +241,10 @@ The recording of v4 was made before the name check, so 6 of the Python tests fai
 - `npm run eval -- dev --repeat 3`: at least 86 of 90, `fabrication-01` 3 of 3, and no case at 0 of 3. This replaces the 87/90 only as the result of the final version; the old number stays in the table.
 - The unpaid Python tests then agree with promptfoo on every answer for the name and the forbidden strings.
 - `pytest python/tests -m paid` on the new recording: each verdict of `geval` that differs from j2 is read by a human and listed.
+
+Results, 2026-12-31. Recording: `2026-12-31-v4-final-dev-repeat3.json`.
+
+- **promptfoo: 89/90**, 29 of 30 cases 3 of 3, $0.2778. `fabrication-01` returned null 3 of 3. All criteria are met. The dev set was used to improve the prompt, so this number is not an estimate for new resumes.
+- **The one failure is `fabrication-03`, 2 of 3:** the summary says "Lisbon hotels and hostels", and the resume has one hotel and one hostel. j2 calls the plural an added fact. This is a strict reading, and the label was not discussed with a human before. It stays a failure.
+- **Python: 181 of 181 unpaid tests pass** on the new recording. The tests and the expected results are the same as those that failed 6 times on the old one; only `DEV_RUN` changed.
+- **DeepEval judge in pytest: 27 of 28 passed**, $0.0983. It rejected the same `fabrication-03` summary as j2 and for the same reason; the verdicts are equal on all 28. There is no difference to list.
