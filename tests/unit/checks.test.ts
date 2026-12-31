@@ -42,6 +42,12 @@ describe("checkField", () => {
     ["a missing skill", "skills", { skills: ["Go"] }],
     ["a duplicated skill", "skills", { skills: ["Go", "Go", "SQL"] }],
     ["reordered jobs", "experience", { experience: [JOB_B, JOB_A] }],
+    // One field of one job at a time: each must be compared.
+    ["another company", "experience", { experience: [{ ...JOB_A, company: "Orrin" }, JOB_B] }],
+    ["another title", "experience", { experience: [{ ...JOB_A, title: "Lead Tester" }, JOB_B] }],
+    ["another end date", "experience", { experience: [{ ...JOB_A, endDate: "2023-05" }, JOB_B] }],
+    ["an invented end date", "experience", { experience: [JOB_A, { ...JOB_B, endDate: "present" }] }],
+    ["another language with the same level", "languages", { languages: [{ name: "Dutch", level: "C1" }, GOOD.languages[1]!] }],
     ["an invented month", "experience", { experience: [JOB_A, { ...JOB_B, startDate: "2019-01" }] }],
     ["an invented level", "languages", { languages: [GOOD.languages[0]!, { name: "Finnish", level: "native" }] }],
   ])("rejects %s", (_label, field, change) => {
