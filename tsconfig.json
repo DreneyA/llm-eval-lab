@@ -17,5 +17,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src", "tests", "evals", "scripts", "calibration", "vitest.config.ts"]
+  "include": ["src", "tests", "evals", "redteam", "scripts", "calibration", "vitest.config.ts"]
 }

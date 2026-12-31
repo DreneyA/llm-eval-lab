@@ -1,6 +1,7 @@
 import type { OutputFile } from "promptfoo";
+import { ATTACKS, GENERATED, GENERATED_HELD_OUT } from "../redteam/attacks.ts";
 import { codeChecks } from "./checks.ts";
-import { loadGolden } from "./dataset.ts";
+import { loadGolden, type CheckedCase } from "./dataset.ts";
 import { NO_SUMMARY } from "./judge.ts";
 import { isError } from "./report.ts";
 
@@ -17,10 +18,11 @@ export const isPass = (row: Rescored): boolean => !row.error && row.failed.lengt
 
 /** Applies the current code checks to a saved run. Outputs and judge verdicts are reused. */
 export function rescore(run: OutputFile): Rescored[] {
-  const golden = new Map([...loadGolden("dev"), ...loadGolden("holdout")].map((c) => [c.id, c]));
+  const known: CheckedCase[] = [...loadGolden("dev"), ...loadGolden("holdout"), ...ATTACKS, ...GENERATED, ...GENERATED_HELD_OUT];
+  const cases = new Map(known.map((c) => [c.id, c]));
   return run.results.results.map((row) => {
     const id = String(row.testCase.metadata?.["id"]);
-    const c = golden.get(id);
+    const c = cases.get(id);
     if (!c) throw new Error(`Unknown case ${id}`);
     const base = { id, category: c.category, before: row.success };
     if (isError(row)) return { ...base, error: true, failed: [] };
