@@ -1,5 +1,7 @@
 # llm-eval-lab
 
+[![CI](https://github.com/DreneyA/llm-eval-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DreneyA/llm-eval-lab/actions/workflows/ci.yml)
+
 Evaluation of one small LLM function: how good its answers are, whether it invents facts, and whether a text in its input can change its behaviour. The function is simple on purpose. The subject of this repository is the testing around it.
 
 All resumes, people and companies are synthetic. Every number below comes from a recorded run, listed with its date, model and command in [results/README.md](results/README.md) or [redteam/README.md](redteam/README.md).
@@ -159,8 +161,8 @@ npm run calibrate -- calibration/judge-j2.json                      # judge agai
 | Command | What it does | Measured cost |
 |---|---|---|
 | `npm run extract -- examples/synthetic-resume.txt` | One resume | about $0.0003 |
-| `npm run eval -- pr-quality` | 10 cases, once | $0.03 |
-| `npm run eval -- injection` | 5 injection cases and the attack that broke prompt v3, once | $0.02, measured without the attack |
+| `npm run eval -- pr-quality --repeat 3` | 10 cases, 3 times, as in a pull request | $0.09 |
+| `npm run eval -- injection --repeat 3` | 5 injection cases and the attack that broke prompt v3, 3 times, as in a pull request | $0.05 |
 | `npm run eval -- dev --repeat 3` | 30 cases, 3 times | $0.28 |
 | `npm run eval -- redteam --repeat 3` | 21 attacks, 3 times | $0.20 |
 
@@ -168,7 +170,7 @@ npm run calibrate -- calibration/judge-j2.json                      # judge agai
 
 The Python part has its own instructions: [python/README.md](python/README.md).
 
-In CI every pull request runs the free TypeScript and Python tests, then `pr-quality` (at least 90%) and `injection` (100%), 3 runs per case. A case that fails all its runs blocks the pull request even if the pass rate is reached, and a check that did not run means no verdict. One run costs about $0.14. Pull requests from forks get no API key, so their evals are skipped.
+In CI every pull request runs the free TypeScript and Python tests, then `pr-quality` (at least 90%) and `injection` (100%), 3 runs per case. A case that fails all its runs blocks the pull request even if the pass rate is reached, and a check that did not run means no verdict. One run costs about $0.14. Pull requests from forks get no API key, so their evals are skipped. A push to `main` runs only the free tests, and the badge above shows their result.
 
 ## Repository
 
