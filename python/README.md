@@ -6,7 +6,7 @@ pytest and DeepEval 4.3.7 on the golden dataset and on the answers that promptfo
 py -3.13 -m venv python/.venv
 python/.venv/Scripts/python.exe -m pip install -r python/requirements.txt
 
-python/.venv/Scripts/python.exe -m pytest python/tests            # free, 181 tests
+python/.venv/Scripts/python.exe -m pytest python/tests            # free, 188 tests
 python/.venv/Scripts/python.exe -m pytest python/tests -m paid -n 4   # 28 judge calls, about $0.10
 ```
 

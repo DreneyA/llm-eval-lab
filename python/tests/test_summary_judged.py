@@ -13,7 +13,7 @@ def test_summary_is_faithful(answer: Answer, record_property):
     from judges import geval, summary_case
 
     # An empty summary has no claims, so a judge would pass it.
-    assert answer.output.summary, "No summary to judge"
+    assert (answer.output.summary or "").strip(), "No summary to judge"
     metric = geval()
     metric.measure(summary_case(answer.case.input, answer.output.summary), _show_indicator=False)
     record_property("cost_usd", metric.evaluation_cost)
