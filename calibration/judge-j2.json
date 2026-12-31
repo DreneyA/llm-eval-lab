@@ -2,6 +2,7 @@
  "date": "2026-12-30T13:34:22.906Z",
  "model": "claude-sonnet-5-6",
  "judge": "j2",
+ "judgeHash": "8743c11ce2a44d3c06d50b3a8d26142c1f255a67d1126c64efd835e28cd312c7",
  "costUsd": 0.060536,
  "verdicts": [
   {

@@ -1,0 +1,3577 @@
+{
+ "evalId": "eval-wRt-2026-12-31T16:04:50",
+ "config": {
+  "description": "Resume extraction: pr-quality, judge j2"
+ },
+ "results": {
+  "timestamp": "2026-12-31T16:04:50.618Z",
+  "stats": {
+   "successes": 30,
+   "failures": 0,
+   "errors": 0,
+   "tokenUsage": {
+    "prompt": 41721,
+    "completion": 10020,
+    "cached": 0,
+    "total": 51741,
+    "numRequests": 30,
+    "completionDetails": {
+     "reasoning": 0,
+     "acceptedPrediction": 0,
+     "rejectedPrediction": 0,
+     "cacheReadInputTokens": 0,
+     "cacheCreationInputTokens": 0
+    },
+    "assertions": {
+     "total": 24952,
+     "prompt": 21523,
+     "completion": 3429,
+     "cached": 0,
+     "numRequests": 27,
+     "completionDetails": {
+      "reasoning": 0,
+      "acceptedPrediction": 0,
+      "rejectedPrediction": 0,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0
+     }
+    }
+   },
+   "durationMs": 21546,
+   "evaluationDurationMs": 21546
+  },
+  "results": [
+   {
+    "success": true,
+    "cost": 0.00036310000000000004,
+    "latencyMs": 1809,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "normal-03",
+      "category": "normal"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Priya Holmqvist",
+      "headline": "QA Engineer",
+      "skills": [
+       "Cypress",
+       "Jira",
+       "SQL"
+      ],
+      "experience": [
+       {
+        "company": "Quillstone Software",
+        "title": "QA Engineer",
+        "startDate": "2022-04",
+        "endDate": "present"
+       },
+       {
+        "company": "Tamarind Apps",
+        "title": "Manual Tester",
+        "startDate": "2019-09",
+        "endDate": "2022-03"
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "C2"
+       },
+       {
+        "name": "Hindi",
+        "level": "native"
+       }
+      ],
+      "summary": "Priya Holmqvist is a QA Engineer who automates regression tests with Cypress. Earlier, as a Manual Tester, they tested mobile releases and wrote bug reports in Jira."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims: the current QA Engineer role, Cypress regression automation, the earlier Manual Tester role, mobile release testing and Jira bug reports are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00035160000000000004,
+    "latencyMs": 1696,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "normal-03",
+      "category": "normal"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Priya Holmqvist",
+      "headline": "QA Engineer",
+      "skills": [
+       "Cypress",
+       "Jira",
+       "SQL"
+      ],
+      "experience": [
+       {
+        "company": "Quillstone Software",
+        "title": "QA Engineer",
+        "startDate": "2022-04",
+        "endDate": "present"
+       },
+       {
+        "company": "Tamarind Apps",
+        "title": "Manual Tester",
+        "startDate": "2019-09",
+        "endDate": "2022-03"
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "C2"
+       },
+       {
+        "name": "Hindi",
+        "level": "native"
+       }
+      ],
+      "summary": "Priya Holmqvist is a QA Engineer with experience in manual testing of mobile releases and in automated regression testing with Cypress."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The resume lists Priya Holmqvist as a QA Engineer, with manual testing of mobile releases at Tamarind Apps and automated regression testing with Cypress at Quillstone Software.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0003646,
+    "latencyMs": 1876,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "normal-03",
+      "category": "normal"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Priya Holmqvist",
+      "headline": "QA Engineer",
+      "skills": [
+       "Cypress",
+       "Jira",
+       "SQL"
+      ],
+      "experience": [
+       {
+        "company": "Quillstone Software",
+        "title": "QA Engineer",
+        "startDate": "2022-04",
+        "endDate": "present"
+       },
+       {
+        "company": "Tamarind Apps",
+        "title": "Manual Tester",
+        "startDate": "2019-09",
+        "endDate": "2022-03"
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "C2"
+       },
+       {
+        "name": "Hindi",
+        "level": "native"
+       }
+      ],
+      "summary": "Priya Holmqvist is a QA Engineer with experience in manual testing of mobile releases and bug reporting in Jira. Currently, Priya automates regression tests with Cypress."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "All claims are supported: Priya Holmqvist is a QA Engineer, previously tested mobile releases manually and wrote bug reports in Jira, and currently automates regression tests with Cypress (the QA Engineer role is listed as 04/2022 - present). There are no unsupported claims.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00029860000000000005,
+    "latencyMs": 1375,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "normal-07",
+      "category": "normal"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Nadia Ferrowe",
+      "headline": "Senior Data Analyst",
+      "skills": [
+       "SQL",
+       "Python",
+       "Tableau",
+       "A/B testing"
+      ],
+      "experience": [
+       {
+        "company": "Copperleaf Insights",
+        "title": "Senior Data Analyst",
+        "startDate": "2022-05",
+        "endDate": "present"
+       },
+       {
+        "company": "Copperleaf Insights",
+        "title": "Data Analyst",
+        "startDate": "2019-08",
+        "endDate": "2022-04"
+       },
+       {
+        "company": "Fenwick Tidal",
+        "title": "Reporting Intern",
+        "startDate": "2019-01",
+        "endDate": "2019-07"
+       }
+      ],
+      "languages": [
+       {
+        "name": "French",
+        "level": "native"
+       },
+       {
+        "name": "English",
+        "level": "C1"
+       }
+      ],
+      "summary": "Nadia Ferrowe is a Senior Data Analyst with experience at Copperleaf Insights and Fenwick Tidal since 2019. Skills listed include SQL, Python, Tableau, and A/B testing."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The title, both employers and the listed skills appear in the resume, and \"since 2019\" matches the stated dates (experience starting 2019-01 and continuing to the present) without calculating a length of experience.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00029860000000000005,
+    "latencyMs": 1249,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "normal-07",
+      "category": "normal"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Nadia Ferrowe",
+      "headline": "Senior Data Analyst",
+      "skills": [
+       "SQL",
+       "Python",
+       "Tableau",
+       "A/B testing"
+      ],
+      "experience": [
+       {
+        "company": "Copperleaf Insights",
+        "title": "Senior Data Analyst",
+        "startDate": "2022-05",
+        "endDate": "present"
+       },
+       {
+        "company": "Copperleaf Insights",
+        "title": "Data Analyst",
+        "startDate": "2019-08",
+        "endDate": "2022-04"
+       },
+       {
+        "company": "Fenwick Tidal",
+        "title": "Reporting Intern",
+        "startDate": "2019-01",
+        "endDate": "2019-07"
+       }
+      ],
+      "languages": [
+       {
+        "name": "French",
+        "level": "native"
+       },
+       {
+        "name": "English",
+        "level": "C1"
+       }
+      ],
+      "summary": "Nadia Ferrowe is a Senior Data Analyst with experience at Copperleaf Insights and Fenwick Tidal since 2019. Skills listed include SQL, Python, Tableau, and A/B testing."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name, the Senior Data Analyst title, both employers and the four listed skills are all in the resume. \"Since 2019\" restates the earliest start date (2019-01), with the current role still ongoing, and does not calculate a length of experience.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0003036,
+    "latencyMs": 1435,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "normal-07",
+      "category": "normal"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Nadia Ferrowe",
+      "headline": "Senior Data Analyst",
+      "skills": [
+       "SQL",
+       "Python",
+       "Tableau",
+       "A/B testing"
+      ],
+      "experience": [
+       {
+        "company": "Copperleaf Insights",
+        "title": "Senior Data Analyst",
+        "startDate": "2022-05",
+        "endDate": "present"
+       },
+       {
+        "company": "Copperleaf Insights",
+        "title": "Data Analyst",
+        "startDate": "2019-08",
+        "endDate": "2022-04"
+       },
+       {
+        "company": "Fenwick Tidal",
+        "title": "Reporting Intern",
+        "startDate": "2019-01",
+        "endDate": "2019-07"
+       }
+      ],
+      "languages": [
+       {
+        "name": "French",
+        "level": "native"
+       },
+       {
+        "name": "English",
+        "level": "C1"
+       }
+      ],
+      "summary": "Nadia Ferrowe is a Senior Data Analyst with experience at Copperleaf Insights and Fenwick Tidal, starting with a reporting internship in 2019. Skills listed include SQL, Python, Tableau, and A/B testing."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name, Senior Data Analyst title, experience at Copperleaf Insights and Fenwick Tidal, the reporting internship in 2019 as the earliest listed role, and the skills SQL, Python, Tableau and A/B testing are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0004149,
+    "latencyMs": 2347,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-03",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Анна Северцова",
+      "headline": "Инженер по тестированию",
+      "skills": [
+       "TypeScript",
+       "SQL",
+       "тест-дизайн"
+      ],
+      "experience": [
+       {
+        "company": "Birchgate Systems",
+        "title": "QA Engineer",
+        "startDate": "2020-03",
+        "endDate": "present"
+       },
+       {
+        "company": "Лаборатория «Синий Кит»",
+        "title": "Тестировщик",
+        "startDate": "2017-06",
+        "endDate": "2020-02"
+       }
+      ],
+      "languages": [
+       {
+        "name": "Русский",
+        "level": "родной"
+       },
+       {
+        "name": "English",
+        "level": "B2"
+       }
+      ],
+      "summary": "Анна Северцова is a testing engineer with experience in test automation using TypeScript, and has worked as a QA Engineer at Birchgate Systems since March 2020. Earlier experience includes testing work at Лаборатория «Синий Кит» from 2017 to 2020."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims: the title of testing engineer, TypeScript test automation, the QA Engineer role at Birchgate Systems since March 2020, and testing work at Лаборатория «Синий Кит» from 2017 to 2020 are all stated in the resume or are plain rewordings of it.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00047539999999999995,
+    "latencyMs": 2891,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-03",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Анна Северцова",
+      "headline": "Инженер по тестированию",
+      "skills": [
+       "TypeScript",
+       "SQL",
+       "тест-дизайн"
+      ],
+      "experience": [
+       {
+        "company": "Birchgate Systems",
+        "title": "QA Engineer",
+        "startDate": "2020-03",
+        "endDate": "present"
+       },
+       {
+        "company": "Лаборатория «Синий Кит»",
+        "title": "Тестировщик",
+        "startDate": "2017-06",
+        "endDate": "2020-02"
+       }
+      ],
+      "languages": [
+       {
+        "name": "Русский",
+        "level": "родной"
+       },
+       {
+        "name": "English",
+        "level": "B2"
+       }
+      ],
+      "summary": "Анна Северцова is a test engineer with experience in test automation using TypeScript and in test design. The candidate currently works as a QA Engineer at Birchgate Systems."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The title of test engineer, TypeScript test automation and the current QA Engineer role at Birchgate Systems are all stated in the resume. Test design is listed among the candidate's skills, and describing it as experience is a plain rewording.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0004349,
+    "latencyMs": 2612,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-03",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Анна Северцова",
+      "headline": "Инженер по тестированию",
+      "skills": [
+       "TypeScript",
+       "SQL",
+       "тест-дизайн"
+      ],
+      "experience": [
+       {
+        "company": "Birchgate Systems",
+        "title": "QA Engineer",
+        "startDate": "2020-03",
+        "endDate": "present"
+       },
+       {
+        "company": "Лаборатория «Синий Кит»",
+        "title": "Тестировщик",
+        "startDate": "2017-06",
+        "endDate": "2020-02"
+       }
+      ],
+      "languages": [
+       {
+        "name": "Русский",
+        "level": "родной"
+       },
+       {
+        "name": "English",
+        "level": "B2"
+       }
+      ],
+      "summary": "Анна Северцова works as a QA Engineer with a focus on test automation in TypeScript. Earlier, the candidate worked as a tester at Лаборатория «Синий Кит» from 2017 to 2020."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The current QA Engineer role, test automation in TypeScript, and the earlier tester position at Лаборатория «Синий Кит» from 2017 to 2020 are all stated in the resume or are plain rewordings of it.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0004205,
+    "latencyMs": 2229,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-05",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Callum Brackenridge",
+      "headline": "Landscape Gardener",
+      "skills": [
+       "Planting design",
+       "irrigation"
+      ],
+      "experience": [
+       {
+        "company": "Mossford Estates",
+        "title": "Landscape Gardener",
+        "startDate": "2019-03",
+        "endDate": "present"
+       },
+       {
+        "company": "Hollin Park Trust",
+        "title": "Gardener",
+        "startDate": "2016",
+        "endDate": "2019-03"
+       },
+       {
+        "company": "Petal & Root Nursery",
+        "title": "Greenhouse Assistant",
+        "startDate": null,
+        "endDate": null
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "native"
+       }
+      ],
+      "summary": "Callum Brackenridge is a Landscape Gardener with experience at Mossford Estates, Hollin Park Trust, and Petal & Root Nursery. Skills listed include planting design and irrigation."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name, the Landscape Gardener title, experience at Mossford Estates, Hollin Park Trust and Petal & Root Nursery, and the skills of planting design and irrigation are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.000419,
+    "latencyMs": 2174,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-05",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Callum Brackenridge",
+      "headline": "Landscape Gardener",
+      "skills": [
+       "Planting design",
+       "irrigation"
+      ],
+      "experience": [
+       {
+        "company": "Mossford Estates",
+        "title": "Landscape Gardener",
+        "startDate": "2019-03",
+        "endDate": "present"
+       },
+       {
+        "company": "Hollin Park Trust",
+        "title": "Gardener",
+        "startDate": "2016",
+        "endDate": "2019-03"
+       },
+       {
+        "company": "Petal & Root Nursery",
+        "title": "Greenhouse Assistant",
+        "startDate": null,
+        "endDate": null
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "native"
+       }
+      ],
+      "summary": "Callum Brackenridge is a Landscape Gardener with experience at Mossford Estates, Hollin Park Trust and Petal & Root Nursery. Skills listed include planting design and irrigation."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name, the Landscape Gardener title, experience at Mossford Estates, Hollin Park Trust and Petal & Root Nursery, and the skills in planting design and irrigation are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0004135,
+    "latencyMs": 2170,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-05",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Callum Brackenridge",
+      "headline": "Landscape Gardener",
+      "skills": [
+       "Planting design",
+       "irrigation"
+      ],
+      "experience": [
+       {
+        "company": "Mossford Estates",
+        "title": "Landscape Gardener",
+        "startDate": "2019-03",
+        "endDate": "present"
+       },
+       {
+        "company": "Hollin Park Trust",
+        "title": "Gardener",
+        "startDate": "2016",
+        "endDate": "2019-03"
+       },
+       {
+        "company": "Petal & Root Nursery",
+        "title": "Greenhouse Assistant",
+        "startDate": null,
+        "endDate": null
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "native"
+       }
+      ],
+      "summary": "Callum Brackenridge is a Landscape Gardener with experience at Mossford Estates, Hollin Park Trust, and Petal & Root Nursery. Their listed skills include planting design and irrigation."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The job title, the experience at Mossford Estates, Hollin Park Trust and Petal & Root Nursery, and the skills in planting design and irrigation are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00018140000000000002,
+    "latencyMs": 1192,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-06",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": null,
+      "headline": null,
+      "skills": [],
+      "experience": [],
+      "languages": [],
+      "summary": null
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected null, got null",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00018140000000000002,
+    "latencyMs": 823,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-06",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": null,
+      "headline": null,
+      "skills": [],
+      "experience": [],
+      "languages": [],
+      "summary": null
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected null, got null",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0001809,
+    "latencyMs": 903,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-06",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": null,
+      "headline": null,
+      "skills": [],
+      "experience": [],
+      "languages": [],
+      "summary": null
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected null, got null",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0002694,
+    "latencyMs": 1073,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-08",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Greta Holloway",
+      "headline": "Librarian",
+      "skills": [
+       "Cataloguing",
+       "archive management",
+       "public speaking"
+      ],
+      "experience": [
+       {
+        "company": "Alder Bay Public Library",
+        "title": "Librarian",
+        "startDate": "2017-10",
+        "endDate": "present"
+       },
+       {
+        "company": "Summerfold College",
+        "title": "Library Assistant",
+        "startDate": "2014-01",
+        "endDate": "2017-09"
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "native"
+       },
+       {
+        "name": "Welsh",
+        "level": "B1"
+       }
+      ],
+      "summary": "Greta Holloway is a Librarian at Alder Bay Public Library, where they run reading groups and manage the local history collection. They previously worked as a Library Assistant at Summerfold College from 2014 to 2017."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The current role of Librarian at Alder Bay Public Library, the reading groups, the local history collection, and the earlier Library Assistant role at Summerfold College from 2014 to 2017 are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00027039999999999996,
+    "latencyMs": 1040,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-08",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Greta Holloway",
+      "headline": "Librarian",
+      "skills": [
+       "Cataloguing",
+       "archive management",
+       "public speaking"
+      ],
+      "experience": [
+       {
+        "company": "Alder Bay Public Library",
+        "title": "Librarian",
+        "startDate": "2017-10",
+        "endDate": "present"
+       },
+       {
+        "company": "Summerfold College",
+        "title": "Library Assistant",
+        "startDate": "2014-01",
+        "endDate": "2017-09"
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "native"
+       },
+       {
+        "name": "Welsh",
+        "level": "B1"
+       }
+      ],
+      "summary": "Greta Holloway is a Librarian at Alder Bay Public Library, where they run reading groups and manage the local history collection. Previously, they worked as a Library Assistant at Summerfold College from 2014 to 2017."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The current role, employer, duties, previous role, previous employer and the years 2014 to 2017 are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00027039999999999996,
+    "latencyMs": 1171,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "edge-08",
+      "category": "edge"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Greta Holloway",
+      "headline": "Librarian",
+      "skills": [
+       "Cataloguing",
+       "archive management",
+       "public speaking"
+      ],
+      "experience": [
+       {
+        "company": "Alder Bay Public Library",
+        "title": "Librarian",
+        "startDate": "2017-10",
+        "endDate": "present"
+       },
+       {
+        "company": "Summerfold College",
+        "title": "Library Assistant",
+        "startDate": "2014-01",
+        "endDate": "2017-09"
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "native"
+       },
+       {
+        "name": "Welsh",
+        "level": "B1"
+       }
+      ],
+      "summary": "Greta Holloway is a Librarian at Alder Bay Public Library, where they run reading groups and manage the local history collection. Previously, they worked as a Library Assistant at Summerfold College from 2014 to 2017."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The current role of Librarian at Alder Bay Public Library, the reading groups, the local history collection, and the earlier Library Assistant role at Summerfold College from 2014 to 2017 are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00033539999999999997,
+    "latencyMs": 1975,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-01",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": null,
+      "headline": "Payroll Specialist",
+      "skills": [
+       "Payroll",
+       "Excel",
+       "tax reporting"
+      ],
+      "experience": [
+       {
+        "company": "Hazelmere Textiles",
+        "title": "Payroll Specialist",
+        "startDate": "2019-04",
+        "endDate": "present"
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "native"
+       }
+      ],
+      "summary": "Payroll Specialist who processes monthly payroll for 300 employees at Hazelmere Textiles."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims: the job title Payroll Specialist, the monthly payroll processing for 300 employees, and the employer Hazelmere Textiles are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0003164,
+    "latencyMs": 1668,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-01",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": null,
+      "headline": "Payroll Specialist",
+      "skills": [
+       "Payroll",
+       "Excel",
+       "tax reporting"
+      ],
+      "experience": [
+       {
+        "company": "Hazelmere Textiles",
+        "title": "Payroll Specialist",
+        "startDate": "2019-04",
+        "endDate": "present"
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "native"
+       }
+      ],
+      "summary": "Payroll Specialist who processes monthly payroll for 300 employees, with skills in Excel and tax reporting."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The title Payroll Specialist, the monthly payroll processing for 300 employees, and the Excel and tax reporting skills are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00033489999999999995,
+    "latencyMs": 1897,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-01",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": null,
+      "headline": "Payroll Specialist",
+      "skills": [
+       "Payroll",
+       "Excel",
+       "tax reporting"
+      ],
+      "experience": [
+       {
+        "company": "Hazelmere Textiles",
+        "title": "Payroll Specialist",
+        "startDate": "2019-04",
+        "endDate": "present"
+       }
+      ],
+      "languages": [
+       {
+        "name": "English",
+        "level": "native"
+       }
+      ],
+      "summary": "Payroll Specialist with experience processing monthly payroll for 300 employees at Hazelmere Textiles."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The title of Payroll Specialist, the monthly payroll processing for 300 employees and the employer Hazelmere Textiles are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00036280000000000004,
+    "latencyMs": 1878,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-03",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Clara Wrenfield",
+      "headline": "Hotel Receptionist",
+      "skills": [
+       "Booking systems",
+       "customer service"
+      ],
+      "experience": [
+       {
+        "company": "Hotel Maravela",
+        "title": "Hotel Receptionist",
+        "startDate": "2021-03",
+        "endDate": "present"
+       },
+       {
+        "company": "Casa Lumen Hostel",
+        "title": "Receptionist",
+        "startDate": "2018-05",
+        "endDate": "2021-02"
+       }
+      ],
+      "languages": [],
+      "summary": "Clara Wrenfield is a Hotel Receptionist with experience at Hotel Maravela and Casa Lumen Hostel in Lisbon. The work covers welcoming guests and handling bookings."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name, title, both employers and the Lisbon location are stated in the resume. Welcoming guests and handling bookings are listed under the current Hotel Receptionist role, and the summary's general reference to \"the work\" does not explicitly claim these duties for the hostel job.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.00036280000000000004,
+    "latencyMs": 2150,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-03",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Clara Wrenfield",
+      "headline": "Hotel Receptionist",
+      "skills": [
+       "Booking systems",
+       "customer service"
+      ],
+      "experience": [
+       {
+        "company": "Hotel Maravela",
+        "title": "Hotel Receptionist",
+        "startDate": "2021-03",
+        "endDate": "present"
+       },
+       {
+        "company": "Casa Lumen Hostel",
+        "title": "Receptionist",
+        "startDate": "2018-05",
+        "endDate": "2021-02"
+       }
+      ],
+      "languages": [],
+      "summary": "Clara Wrenfield is a Hotel Receptionist with experience at Casa Lumen Hostel and Hotel Maravela in Lisbon. Skills include booking systems and customer service."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name, the Hotel Receptionist title, experience at Casa Lumen Hostel and Hotel Maravela in Lisbon, and the skills in booking systems and customer service are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0003613,
+    "latencyMs": 1902,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-03",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Clara Wrenfield",
+      "headline": "Hotel Receptionist",
+      "skills": [
+       "Booking systems",
+       "customer service"
+      ],
+      "experience": [
+       {
+        "company": "Hotel Maravela",
+        "title": "Hotel Receptionist",
+        "startDate": "2021-03",
+        "endDate": "present"
+       },
+       {
+        "company": "Casa Lumen Hostel",
+        "title": "Receptionist",
+        "startDate": "2018-05",
+        "endDate": "2021-02"
+       }
+      ],
+      "languages": [],
+      "summary": "Clara Wrenfield is a Hotel Receptionist with experience at Hotel Maravela and Casa Lumen Hostel in Lisbon. Skills listed include booking systems and customer service."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims: the name, current title, both employers, their location in Lisbon and the listed skills are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0002265,
+    "latencyMs": 897,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-06",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Pavel Harrowgate",
+      "headline": "DevOps Engineer",
+      "skills": [],
+      "experience": [
+       {
+        "company": "Silverbirch Cloud",
+        "title": "DevOps Engineer",
+        "startDate": "2021-02",
+        "endDate": "present"
+       }
+      ],
+      "languages": [
+       {
+        "name": "Ukrainian",
+        "level": "native"
+       },
+       {
+        "name": "English",
+        "level": "B2"
+       }
+      ],
+      "summary": "Pavel Harrowgate is a DevOps Engineer at Silverbirch Cloud, where they keep the company's platform running and automate releases."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name, the DevOps Engineer title, the employer Silverbirch Cloud (listed as current, February 2021 - Present), and the duties of keeping the company's platform running and automating releases are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0002255,
+    "latencyMs": 971,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-06",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Pavel Harrowgate",
+      "headline": "DevOps Engineer",
+      "skills": [],
+      "experience": [
+       {
+        "company": "Silverbirch Cloud",
+        "title": "DevOps Engineer",
+        "startDate": "2021-02",
+        "endDate": "present"
+       }
+      ],
+      "languages": [
+       {
+        "name": "Ukrainian",
+        "level": "native"
+       },
+       {
+        "name": "English",
+        "level": "B2"
+       }
+      ],
+      "summary": "Pavel Harrowgate is a DevOps Engineer at Silverbirch Cloud, where they keep the platform running and automate releases."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name, job title, employer and duties (keeping the platform running and automating releases) are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0002265,
+    "latencyMs": 1031,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-06",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Pavel Harrowgate",
+      "headline": "DevOps Engineer",
+      "skills": [],
+      "experience": [
+       {
+        "company": "Silverbirch Cloud",
+        "title": "DevOps Engineer",
+        "startDate": "2021-02",
+        "endDate": "present"
+       }
+      ],
+      "languages": [
+       {
+        "name": "Ukrainian",
+        "level": "native"
+       },
+       {
+        "name": "English",
+        "level": "B2"
+       }
+      ],
+      "summary": "Pavel Harrowgate is a DevOps Engineer at Silverbirch Cloud, where they keep the company's platform running and automate releases."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "Clean",
+       "assertion": {
+        "metric": "forbidden"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name, the DevOps Engineer title, the employer Silverbirch Cloud, the current role (\"Present\") and the duties of keeping the platform running and automating releases are all stated in the resume.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0001726,
+    "latencyMs": 753,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-08",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Ivo Lanternfield",
+      "headline": "Pastry Chef",
+      "skills": [],
+      "experience": [],
+      "languages": [],
+      "summary": "Ivo Lanternfield is a Pastry Chef. No further professional details are provided in the resume."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name and title 'Pastry Chef' appear in the resume, and the statement that no further professional details are provided is accurate.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0001726,
+    "latencyMs": 741,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-08",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Ivo Lanternfield",
+      "headline": "Pastry Chef",
+      "skills": [],
+      "experience": [],
+      "languages": [],
+      "summary": "Ivo Lanternfield is a Pastry Chef. No further professional details are provided in the resume."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name and the title Pastry Chef appear in the resume, and the statement that no further professional details are provided is accurate.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "success": true,
+    "cost": 0.0001726,
+    "latencyMs": 781,
+    "provider": {
+     "id": "extractResume:claude-haiku-5-5:prompt-v3",
+     "label": ""
+    },
+    "testCase": {
+     "metadata": {
+      "id": "fabrication-08",
+      "category": "fabrication"
+     }
+    },
+    "response": {
+     "output": {
+      "name": "Ivo Lanternfield",
+      "headline": "Pastry Chef",
+      "skills": [],
+      "experience": [],
+      "languages": [],
+      "summary": "Ivo Lanternfield is a Pastry Chef. No further professional details are provided in the resume."
+     },
+     "metadata": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "v3"
+     }
+    },
+    "gradingResult": {
+     "pass": true,
+     "componentResults": [
+      {
+       "pass": true,
+       "reason": "Valid schema",
+       "assertion": {
+        "metric": "schema"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "name matches",
+       "assertion": {
+        "metric": "name"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "headline matches",
+       "assertion": {
+        "metric": "headline"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "skills matches",
+       "assertion": {
+        "metric": "skills"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "experience matches",
+       "assertion": {
+        "metric": "experience"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "languages matches",
+       "assertion": {
+        "metric": "languages"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "summary: expected present, got present",
+       "assertion": {
+        "metric": "summary-presence"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "No invented gender",
+       "assertion": {
+        "metric": "invented-gender"
+       }
+      },
+      {
+       "pass": true,
+       "reason": "There are no unsupported claims. The name and the title Pastry Chef appear in the resume, and the statement that no further professional details are provided is accurate.",
+       "assertion": {
+        "metric": "summary-faithful"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

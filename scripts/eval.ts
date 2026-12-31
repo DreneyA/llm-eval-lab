@@ -2,6 +2,7 @@
 // Suites and their thresholds are in evals/suites.ts.
 import { spawnSync } from "node:child_process";
 import { appendFileSync, mkdirSync } from "node:fs";
+import { needsJudge } from "../evals/dataset.ts";
 import { readRun, verdict } from "../evals/gate.ts";
 import { JUDGE_MODEL } from "../evals/judge.ts";
 import { hasPrice } from "../evals/pricing.ts";
@@ -40,7 +41,7 @@ if (cases.length === 0) {
   process.exit(2);
 }
 const extractions = cases.length * repeat;
-const judgements = cases.filter((c) => c.summary === "present").length * repeat;
+const judgements = cases.filter(needsJudge).length * repeat;
 const estimate = extractions * MAX_EXTRACTION_USD + judgements * MAX_JUDGE_USD;
 console.log(
   `Up to ${extractions} extractor + ${judgements} judge calls, about $${estimate.toFixed(2)} at most (filters reduce it)`,
@@ -71,7 +72,10 @@ const run = spawnSync(
 const file = readRun(`${output}.json`);
 // A filter changes the number of cases, so the count is checked only without one.
 const isFiltered = flags.some((flag) => /^(--filter|-n)/.test(flag));
-const { exitCode, message } = verdict(run.status, file, threshold, isFiltered ? undefined : extractions);
+const { exitCode, message } = verdict(run.status, file, threshold, {
+  cases,
+  rows: isFiltered ? undefined : extractions,
+});
 const report = [...(file ? [summarize(file)] : []), message].join("\n");
 console.log(`\n${report}${file ? `\nsaved: ${output}.json and .html` : ""}`);
 

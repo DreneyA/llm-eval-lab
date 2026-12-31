@@ -1,7 +1,7 @@
 // Runs the judge on the labelled items and compares it with the human labels.
 // Usage: npm run calibrate -- <verdicts.json>   (20 judge calls if the file does not exist yet)
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import JudgeProvider, { JUDGE_MODEL, JUDGE_VERSION, judgePrompt } from "../evals/judge.ts";
+import JudgeProvider, { JUDGE_MODEL, JUDGE_VERSION, judgeHash, judgePrompt } from "../evals/judge.ts";
 
 interface Item { n: number; caseId: string; origin: "model" | "altered"; resume: string; summary: string }
 interface Verdict { n: number; pass: boolean; reason: string }
@@ -31,7 +31,14 @@ if (!existsSync(file)) {
       verdicts.push({ n: chunk[k]!.n, pass, reason });
     });
   }
-  const run = { date: new Date().toISOString(), model: JUDGE_MODEL, judge: JUDGE_VERSION, costUsd, verdicts };
+  const run = {
+    date: new Date().toISOString(),
+    model: JUDGE_MODEL,
+    judge: JUDGE_VERSION,
+    judgeHash: judgeHash(),
+    costUsd,
+    verdicts,
+  };
   writeFileSync(file, `${JSON.stringify(run, null, 1)}\n`);
 }
 
