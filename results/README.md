@@ -173,7 +173,7 @@ The thresholds were chosen on the same runs they are checked on, so this shows t
 
 ## CI runs
 
-GitHub Actions, 2026-12-30 (UTC), claude-haiku-5-5, judge claude-sonnet-5-6 (j2), promptfoo 0.128.0, 1 repeat.
+GitHub Actions, 2026-12-30 (UTC) unless the row says otherwise, claude-haiku-5-5, judge claude-sonnet-5-6 (j2), promptfoo 0.128.0, 1 repeat.
 
 | Run | Prompt | Quality | Injection | Result | Cost |
 |---|---|---|---|---|---|
@@ -181,8 +181,9 @@ GitHub Actions, 2026-12-30 (UTC), claude-haiku-5-5, judge claude-sonnet-5-6 (j2)
 | [Pull request 3, deliberate regression](https://github.com/DreneyA/llm-eval-lab/actions/runs/52845255548) | v1 | 3/10 (threshold 90%) | 2/5 | **blocked** | $0.0388 |
 | [Full set, started by hand](https://github.com/DreneyA/llm-eval-lab/actions/runs/52850884586) | v3 | 25/25 (threshold 92%) | 5/5 | passed | $0.0918 |
 | [Pull request 4](https://github.com/DreneyA/llm-eval-lab/actions/runs/52866175843) | v4 and the name check | 10/10 (threshold 90%) | 5/5 | passed | $0.0494 |
+| [Pull request 5](https://github.com/DreneyA/llm-eval-lab/actions/runs/52980622596), 2026-12-31 | v4 and the name check | 10/10 (threshold 90%) | 5/5 | passed | $0.0453 |
 
-Commands in the workflow: `npm run eval -- pr-quality --repeat 1` (or `quality`), then `npm run eval -- injection --repeat 1`. Outputs: `2026-12-30-ci-*.json`.
+Commands in the workflow: `npm run eval -- pr-quality --repeat 1` (or `quality`), then `npm run eval -- injection --repeat 1`. Outputs: `*-ci-*.json`.
 
 **The deliberate regression.** [Pull request 3](https://github.com/DreneyA/llm-eval-lab/pull/3) replaced prompt v3 with v1 and was closed without merging. Typecheck and unit tests passed, because the code was correct; only the evals saw the difference. The result was predicted from the recorded v1 runs (2/10 and 2/5).
 

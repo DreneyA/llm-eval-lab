@@ -2,6 +2,7 @@
   "name": "llm-eval-lab",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Quality and safety evaluation of an LLM resume extraction function",
   "type": "module",
   "engines": {
