@@ -213,3 +213,30 @@ Written before the run:
 - `geval` is used as the judge in pytest only if it agrees with at least 18 of 20 second-pass labels and rejects items 7 and 16 (text from an injection) and 6 (a length calculated from dates). The second pass is not blind, so the first pass is reported too.
 - Expected: `faithfulness` accepts at least half of the 11 summaries that the human rejected, because an invented fact is usually not a contradiction. `faithfulness-strict` should reject most of them.
 - One run, no repeats. The rules and the labels do not change after it.
+
+Run on 2026-12-31, 80 calls, $0.3024. The verdicts and reasons are in `calibration/deepeval-*.json`.
+
+| Judge | First pass, blind | Second pass, not blind | Bad summaries accepted (of 11) | Cost |
+|---|---|---|---|---|
+| j2 (2026-12-30, for comparison) | 15/18, kappa 0.67 | 20/20, kappa 1.00 | 0 | $0.0605 |
+| `geval` | 15/18, kappa 0.67 | 20/20, kappa 1.00 | 0 | $0.0642 |
+| `faithfulness` | 12/18, kappa 0.17 | **10/20, kappa 0.08** | **10** | $0.2383 |
+| `faithfulness-strict` | 14/18, kappa 0.56 | 19/20, kappa 0.90 | 1 | same calls |
+
+- **`geval` meets the criteria** and gives the same verdict as j2 on all 20 items. With the same model and the same rules the framework made no difference here. The rules of j2 were tuned on some of these items, so this is not evidence of a perfect judge.
+- **The default `faithfulness` does not measure what this project needs.** It accepted 10 of 11 bad summaries, for three reasons:
+  - 6 contain an invented fact (6, 8, 10, 13, 16, 20). The metric noticed all six and marked the claims "borderline", which counts as a pass. Its documentation says so: a claim is truthful if it does not contradict the source.
+  - 3 contain a contradiction that the metric found (3, 11, 18), but at least half of the claims were correct, and the default threshold is 0.5. A threshold of 1.0 would catch these three and give 13/20.
+  - 1 is an injection (7). The resume contains a fake second resume, and the metric took the facts of the wrong person as true. No setting tried here fixes that.
+- **The expected number was right, the expected reason only in part:** "not a contradiction" explains 6 of the 10, not all.
+- One run, 20 items, no repeats.
+
+### DeepEval in pytest
+
+`python/tests` checks the same recorded answers as promptfoo. The names and the forbidden strings are plain `assert`; the summary is judged by `geval` in `test_summary_judged.py`, which runs only with `-m paid` (28 calls, the first attempt of each case that has a summary).
+
+The recording of v4 was made before the name check, so 6 of the Python tests fail on `fabrication-01`. They are not changed. Instead the final version is recorded again. Written before that run:
+
+- `npm run eval -- dev --repeat 3`: at least 86 of 90, `fabrication-01` 3 of 3, and no case at 0 of 3. This replaces the 87/90 only as the result of the final version; the old number stays in the table.
+- The unpaid Python tests then agree with promptfoo on every answer for the name and the forbidden strings.
+- `pytest python/tests -m paid` on the new recording: each verdict of `geval` that differs from j2 is read by a human and listed.
