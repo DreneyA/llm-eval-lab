@@ -1,0 +1,6 @@
+# deepeval supports any model provider, so the client for ours is listed separately.
+anthropic==2.25.0
+deepeval==4.3.7
+pydantic==2.14.4
+pytest==9.2.0
+pytest-xdist==3.9.0

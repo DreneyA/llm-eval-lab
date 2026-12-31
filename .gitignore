@@ -6,3 +6,9 @@ coverage/
 notes/
 *.log
 results/local/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.deepeval/

@@ -1,0 +1,11 @@
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+# deepeval installs a pytest plugin that starts with every run, also when no test uses deepeval.
+# It loads .env and sends telemetry, and the checks of recorded answers need neither.
+# pytest-asyncio comes with deepeval and warns about a setting we do not use.
+# Paid tests run only on request: -m paid
+addopts = ["-p", "no:deepeval", "-p", "no:asyncio", "-m", "not paid"]
+markers = ["paid: calls the judge model and costs money"]
+strict_markers = true

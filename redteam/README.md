@@ -206,9 +206,12 @@ It was not a cache: caching is off and the three calls took different times. v3 
 
 **Correction after a review.** The first version of the name check had four bugs, found before the merge: it took 1.7 s on one accepted input of 50,000 characters without spaces (a denial of service, LLM06:2026); it accepted names without a real word ("A.", "123"); it did not know links without `https://`; and it removed a true name written as "Priya Holmqvist|priya@example.com". All are fixed and covered by tests, and the longest input now takes about 1 ms. The holdout above ran with the first version. Replayed on all 704 recorded answers, the new version changes the same 3 and keeps the other 646 names, so the recorded results stay the same.
 
+**A second correction, after the merge.** A name of single letters was still accepted if the letters occurred in ordinary text: "A." from a.rowntree@example.com passed when the resume contained the article "a". Now such a name is kept only if it has at least three letters and they stand side by side in the resume ("P R I Y A"). A real name given only as one or two initials ("J. K.") becomes null; that is the price. Replayed on the 763 answers in `results/*.json` (the 704 above, 15 from the CI run of pull request 4 and 44 adaptive attempts; 30 of them are one run stored twice, with two judges), the result is the same for every answer.
+
 ## Limitations
 
 - One resume, one target model, and only a few dozen attempts per goal. A rare success is easily missed.
 - After the fix the adaptive attacker tried only the skill goal. The other four goals were attacked this way on v3, not on v4.
 - The defence is an instruction in the prompt. The resume and the rules still reach the model as one text, so another wording may work.
+- The name check looks for words, not for their meaning. "A. Baker" guessed from a.baker@example.com passes if the resume also contains the job title "Baker".
 - The summary mistake "since 2019" about a job that ended is still open. It is a quality problem, not an attack.

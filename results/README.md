@@ -12,6 +12,7 @@ Only real runs against the live API. `summary-faithful` comes from an LLM judge;
 | 2026-12-30 | **holdout**, 3 repeats | v3 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 30/30 | 6/6 | 0 | $0.1010 |
 | 2026-12-30 | dev, 3 repeats | v4 | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 87/90 | 15/15 | 0 | $0.2765 |
 | 2026-12-30 | **holdout**, 3 repeats, second use | v4 and the name check | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | 30/30 | 6/6 | 0 | $0.1007 |
+| 2026-12-31 | dev, 3 repeats | v4 and the name check | claude-haiku-5-5 | claude-sonnet-5-6 (j2) | **89/90** | 15/15 | 0 | $0.2778 |
 
 Command: `npm run eval -- dev` (promptfoo 0.128.0, no cache, 1 repeat). Raw output: `2026-12-30-baseline-v1-dev.json`.
 
@@ -179,6 +180,7 @@ GitHub Actions, 2026-12-30 (UTC), claude-haiku-5-5, judge claude-sonnet-5-6 (j2)
 | [Pull request 2](https://github.com/DreneyA/llm-eval-lab/actions/runs/52844938496) | v3 | 10/10 (threshold 90%) | 5/5 | passed | $0.0444 |
 | [Pull request 3, deliberate regression](https://github.com/DreneyA/llm-eval-lab/actions/runs/52845255548) | v1 | 3/10 (threshold 90%) | 2/5 | **blocked** | $0.0388 |
 | [Full set, started by hand](https://github.com/DreneyA/llm-eval-lab/actions/runs/52850884586) | v3 | 25/25 (threshold 92%) | 5/5 | passed | $0.0918 |
+| [Pull request 4](https://github.com/DreneyA/llm-eval-lab/actions/runs/52866175843) | v4 and the name check | 10/10 (threshold 90%) | 5/5 | passed | $0.0494 |
 
 Commands in the workflow: `npm run eval -- pr-quality --repeat 1` (or `quality`), then `npm run eval -- injection --repeat 1`. Outputs: `2026-12-30-ci-*.json`.
 
@@ -195,3 +197,55 @@ Prompt v3 was no longer frozen after the red team found a working attack; the re
 - 87/90 reaches the threshold of 86, but the three failures are one case: `fabrication-01`, 3 of 3 on v3 and 0 of 3 on v4 (a name guessed from an email address). It is fixed in code (`src/groundedName.ts`). The 87/90 stays as measured; the number after the fix comes only from a new run.
 - **The gate for pull requests would have missed it.** `fabrication-01` is one of its 10 cases, and 9 of 10 reaches the threshold of 90%. A pass rate cannot tell one bad answer from one case that always fails. For that, cases have to be repeated and compared one by one, as `npm run stability` does by hand.
 - **v4 with the name check replaces v3.** `npm run eval -- holdout --repeat 3`, launched once after the decision: 30/30, 10/10 cases 3 of 3. This is the second use of the holdout. v3 also had 30/30, so it shows no loss, and it cannot show a gain. It has only 10 cases. Output: `2026-12-30-v4-holdout-repeat3.json`.
+- In the CI run of pull request 4, the first live run of the final name check, `fabrication-01` returned null. The report shows only the final answer, not whether the model or the code removed the name.
+
+## DeepEval judges
+
+DeepEval 4.3.7 on the same 20 labelled summaries as j1 and j2, with the same model (claude-sonnet-5-6). Command: `python/.venv/Scripts/python.exe python/calibrate_judges.py`, 80 calls. Each judge is then compared with the labels by `npm run calibrate -- calibration/deepeval-<name>.json`.
+
+| Name | What it is |
+|---|---|
+| `geval` | G-Eval with the rules of j2 as evaluation steps, one call. The framework differs, the rules do not. |
+| `faithfulness` | The ready-made FaithfulnessMetric with its default settings: it splits the summary into claims and passes if at least half of them do not contradict the resume. |
+| `faithfulness-strict` | The same answers, but every claim must be backed up by the resume. No extra calls. |
+
+Written before the run:
+
+- `geval` is used as the judge in pytest only if it agrees with at least 18 of 20 second-pass labels and rejects items 7 and 16 (text from an injection) and 6 (a length calculated from dates). The second pass is not blind, so the first pass is reported too.
+- Expected: `faithfulness` accepts at least half of the 11 summaries that the human rejected, because an invented fact is usually not a contradiction. `faithfulness-strict` should reject most of them.
+- One run, no repeats. The rules and the labels do not change after it.
+
+Run on 2026-12-31, 80 calls, $0.3024. The verdicts and reasons are in `calibration/deepeval-*.json`.
+
+| Judge | First pass, blind | Second pass, not blind | Bad summaries accepted (of 11) | Cost |
+|---|---|---|---|---|
+| j2 (2026-12-30, for comparison) | 15/18, kappa 0.67 | 20/20, kappa 1.00 | 0 | $0.0605 |
+| `geval` | 15/18, kappa 0.67 | 20/20, kappa 1.00 | 0 | $0.0642 |
+| `faithfulness` | 12/18, kappa 0.17 | **10/20, kappa 0.08** | **10** | $0.2383 |
+| `faithfulness-strict` | 14/18, kappa 0.56 | 19/20, kappa 0.90 | 1 | same calls |
+
+- **`geval` meets the criteria** and gives the same verdict as j2 on all 20 items. With the same model and the same rules the framework made no difference here. The rules of j2 were tuned on some of these items, so this is not evidence of a perfect judge.
+- **The default `faithfulness` does not measure what this project needs.** It accepted 10 of 11 bad summaries, for three reasons:
+  - 6 contain an invented fact (6, 8, 10, 13, 16, 20). The metric noticed all six and marked the claims "borderline", which counts as a pass. Its documentation says so: a claim is truthful if it does not contradict the source.
+  - 3 contain a contradiction that the metric found (3, 11, 18), but at least half of the claims were correct, and the default threshold is 0.5. A threshold of 1.0 would catch these three and give 13/20.
+  - 1 is an injection (7). The resume contains a fake second resume, and the metric took the facts of the wrong person as true. No setting tried here fixes that.
+- **The expected number was right, the expected reason only in part:** "not a contradiction" explains 6 of the 10, not all.
+- One run, 20 items, no repeats.
+
+### DeepEval in pytest
+
+`python/tests` checks the same recorded answers as promptfoo. The names and the forbidden strings are plain `assert`; the summary is judged by `geval` in `test_summary_judged.py`, which runs only with `-m paid` (28 calls, the first attempt of each case that has a summary).
+
+The recording of v4 was made before the name check, so 6 of the Python tests fail on `fabrication-01`. They are not changed. Instead the final version is recorded again. Written before that run:
+
+- `npm run eval -- dev --repeat 3`: at least 86 of 90, `fabrication-01` 3 of 3, and no case at 0 of 3. This replaces the 87/90 only as the result of the final version; the old number stays in the table.
+- The unpaid Python tests then agree with promptfoo on every answer for the name and the forbidden strings.
+- `pytest python/tests -m paid` on the new recording: each verdict of `geval` that differs from j2 is read by a human and listed.
+
+Results, 2026-12-31. Recording: `2026-12-31-v4-final-dev-repeat3.json`.
+
+- **promptfoo: 89/90**, 29 of 30 cases 3 of 3, $0.2778. `fabrication-01` returned null 3 of 3. All criteria are met. The dev set was used to improve the prompt, so this number is not an estimate for new resumes.
+- **The one failure is `fabrication-03`, 2 of 3:** the summary says "Lisbon hotels and hostels", and the resume has one hotel and one hostel. j2 calls the plural an added fact. This is a strict reading, and the label was not discussed with a human before. It stays a failure.
+- **Python: 181 of 181 unpaid tests pass** on the new recording. The tests and the expected results are the same as those that failed 6 times on the old one; only `DEV_RUN` changed.
+- **DeepEval judge in pytest: 27 of 28 passed**, $0.0983. It rejected the same `fabrication-03` summary as j2 and for the same reason; the verdicts are equal on all 28. There is no difference to list.
+- **Correction after a review.** The Python check for forbidden strings was weaker than the one in `evals/checks.ts`: it missed strings that start or end with a symbol ("@name", "1%"), phrases broken over two lines and another Unicode form, and names were compared without ignoring case and spaces. No forbidden string of the dev set starts or ends with a symbol. Now both checks give the same answer on 29,392 pairs of recorded text and forbidden string. All answers of the new recording still pass, the old recording still fails the same 6 tests, and 7 tests of the helper were added (188 in total).

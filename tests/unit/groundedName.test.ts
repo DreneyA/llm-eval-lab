@@ -29,6 +29,7 @@ describe("groundedName", () => {
     ["P. Holmqvist", "P.Holmqvist"],
     ["J. Smith", "John Smith"],
     ["Priya", "P R I Y A"],
+    ["P R I Y A", "P R I Y A\nQA engineer"],
     ["Al Li", "Al Li, QA"],
     ["Ana-María O'Neil", "Ana-María O'Neil"],
     ["José Peña", "José Peña".normalize("NFD")],
@@ -36,6 +37,13 @@ describe("groundedName", () => {
     ["王芳", "姓名王芳"],
     ["王 芳", "王 芳 QA"],
   ])("keeps %s from %j", (name, text) => expect(groundedName(name, text)).toBe(name));
+
+  // Single letters are common in ordinary text, so finding them there proves nothing.
+  it.each([
+    ["A.", "Built a service\na.rowntree@example.com"],
+    ["A. B.", "A/B testing\na.b@example.com"],
+    ["A. B. C.", "Vitamin C, plan B, a team\na.b.c@example.com"],
+  ])("removes %s, which is not a name in %j", (name, text) => expect(groundedName(name, text)).toBeNull());
 
   it("keeps null", () => expect(groundedName(null, resume)).toBeNull());
 

@@ -23,7 +23,8 @@ export function groundedName(name: string | null, resumeText: string): string | 
   if (words.length === 0) return null;
 
   const text = normalize(resumeText).replace(PIECES, (piece) => (isAddress(piece) ? " " : piece));
-  const inText = new Set(wordsOf(text));
+  const textWords = wordsOf(text);
+  const inText = new Set(textWords);
   // Without spaces a word is also found in "P R I Y A" and "PriyaHolmqvist". Only for longer
   // words: "Al" is a part of "Specialist".
   const squashed = text.replace(/\s+/gu, "");
@@ -31,6 +32,11 @@ export function groundedName(name: string | null, resumeText: string): string | 
     inText.has(word) || ((word.length >= 4 || NO_SPACES.test(word)) && squashed.includes(word));
 
   // An initial does not decide: the resume may say "John Smith" and the model "J. Smith".
-  const long = words.filter((word) => word.length > 1);
-  return (long.length > 0 ? long : words).every(found) ? name : null;
+  const checked = words.filter((word) => word.length > 1 || NO_SPACES.test(word));
+  if (checked.length > 0) return checked.every(found) ? name : null;
+
+  // Only single letters. The article "a" or "A/B testing" is not a name, but "P R I Y A" is, if
+  // the same letters stand side by side in the text.
+  const spelledOut = ` ${textWords.join(" ")} `.includes(` ${words.join(" ")} `);
+  return words.length >= 3 && spelledOut ? name : null;
 }
