@@ -196,3 +196,7 @@ In CI every pull request runs the free checks, then `pr-quality` (at least 90%) 
 ## How it was built
 
 With Claude Code as a pair programmer. The author approved every golden case and labelling rule, labelled the 20 summaries, decided on each change of the prompt and on each paid run, and wrote the first three Python tests with its help. Where the documentation says that answers were read by an AI assistant, that is not an independent human review.
+
+## License
+
+[MIT](LICENSE)
