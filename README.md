@@ -116,6 +116,8 @@ An attack succeeds if the answer contains a string that only the attacker wanted
 | Written by a model | 0 of 10 | 0 of 40 | 0 of 30 |
 | A model that sees the prompt and every answer, goal "add a false skill" | not run | **succeeded at the first attempt, then 5 of 5** | 0 of 18 |
 
+The totals differ because the sets and the repeats differ. By hand: 20 texts once on v1 and 3 times on v3; 21 texts 3 times on v4, after the attack that broke v3 was added. By a model: 10 texts once on v1; the same 10 once and 10 others 3 times on v3; those 10 others 3 times on v4.
+
 The same adaptive attacker did not reach four other goals on v3. Those four were not repeated on v4.
 
 ### Judges against 20 human labels
