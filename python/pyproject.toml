@@ -1,0 +1,7 @@
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+# deepeval installs a pytest plugin that starts with every run, also when no test uses deepeval.
+# It loads .env and sends telemetry, and the checks of recorded answers need neither.
+addopts = ["-p", "no:deepeval"]
