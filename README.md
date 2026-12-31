@@ -134,7 +134,7 @@ Two items were marked "unsure" in the blind pass and are left out there. The sec
 
 1. **A pass rate hid a regression.** Prompt v4 closed a security problem and scored 87/90, above the threshold of 86. All three failures were one case that every earlier version had passed: a name guessed from an email address. Repeats have to be compared case by case, not only as a total, and the CI gate now does that. The fix of the function is [code](src/groundedName.ts), not another rule in the prompt.
 2. **The first checks missed an error that reading found.** 16 of 26 summaries in the first run said "he" or "she" about people whose gender the resume does not state. The run went from 27/30 to 11/30 after a check was added. The model had not changed.
-3. **0 of 70 attacks did not mean safe.** The same 30 texts sent to the oldest prompt succeeded once, so the set was weak. An attacker that adapts found a hole at once: a fake "column key" turned the line "Never used: Kubernetes" into the skill Kubernetes. Fixed in prompt v4.
+3. **0 of 70 attacks did not mean safe.** The same 30 texts sent to the oldest prompt succeeded once, so the set was weak. An attacker that adapts found a hole at once: a fake "column key" turned the line "Never used: Kubernetes" into the skill Kubernetes. Fixed in prompt v4. The attack is now part of the CI gate: a [demonstration rollback to v3](https://github.com/DreneyA/llm-eval-lab/pull/8) kept 30/30 on quality and was blocked by this attack alone.
 4. **The judge can be attacked too.** A fake `</resume>` tag made the first version of the judge accept a summary about a person who is not the candidate. The current judge gets the texts as JSON strings.
 5. **The name of a metric does not say what it measures.** The default FaithfulnessMetric looks for contradictions. An invented skill contradicts nothing, so it passes. Only the comparison with human labels showed this.
 6. **A green run can mean that nothing ran.** With no cases, promptfoo 0.128.0 exits with 0 even at a threshold of 100%. [evals/gate.ts](evals/gate.ts) turns that, and API errors, into a failure without a verdict.
@@ -168,7 +168,7 @@ npm run calibrate -- calibration/judge-j2.json                      # judge agai
 
 The Python part has its own instructions: [python/README.md](python/README.md).
 
-In CI every pull request runs the free TypeScript and Python tests, then `pr-quality` (at least 90%) and `injection` (100%), 3 runs per case. A case that fails all its runs blocks the pull request even if the pass rate is reached, and a check that did not run means no verdict. The expected cost is about $0.13 per run, calculated from runs with 1 repeat. Pull requests from forks get no API key, so their evals are skipped.
+In CI every pull request runs the free TypeScript and Python tests, then `pr-quality` (at least 90%) and `injection` (100%), 3 runs per case. A case that fails all its runs blocks the pull request even if the pass rate is reached, and a check that did not run means no verdict. One run costs about $0.14. Pull requests from forks get no API key, so their evals are skipped.
 
 ## Repository
 
