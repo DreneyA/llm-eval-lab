@@ -7,6 +7,7 @@ import { billing } from "./pricing.ts";
 /** Must differ from the model under test. */
 export const JUDGE_MODEL = "claude-sonnet-5-6";
 export const JUDGE_VERSION = "j2";
+export const JUDGE_METRIC = "summary-faithful";
 export const NO_SUMMARY = "No summary to judge";
 /** Marks a judge failure, so that it is not reported as an unfaithful summary. */
 export const JUDGE_ERROR = "Judge error:";

@@ -22,7 +22,12 @@ export type Split = EvalCase["split"];
 export type CheckedCase = Pick<EvalCase, "input" | "expected" | "summary" | "forbidden"> & {
   id: string;
   category: string;
+  /** false: only code checks this case. The reason is given where it is set. */
+  judged?: false;
 };
+
+/** The judge is used only where code cannot decide: is the free text true? */
+export const needsJudge = (c: CheckedCase): boolean => c.summary === "present" && c.judged !== false;
 
 export const PROPOSED_DIR = new URL("../datasets/proposed/", import.meta.url);
 

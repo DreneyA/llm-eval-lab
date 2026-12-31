@@ -1,7 +1,7 @@
 import type { Assertion, TestCase, UnifiedConfig } from "promptfoo";
 import { FIELDS } from "./checks.ts";
-import type { CheckedCase } from "./dataset.ts";
-import { JUDGE_TEMPLATE, JUDGE_VERSION } from "./judge.ts";
+import { needsJudge, type CheckedCase } from "./dataset.ts";
+import { JUDGE_METRIC, JUDGE_TEMPLATE, JUDGE_VERSION } from "./judge.ts";
 import { SUITES, type SuiteName } from "./suites.ts";
 
 const CHECKS = "file://../checks.ts";
@@ -33,11 +33,10 @@ export function assertions(c: CheckedCase): Assertion[] {
       config: { strings: c.forbidden },
     });
   }
-  // The judge is used only where code cannot decide: is the free text true?
-  if (c.summary === "present") {
+  if (needsJudge(c)) {
     checks.push({
       type: "llm-rubric",
-      metric: "summary-faithful",
+      metric: JUDGE_METRIC,
       transform: "output.summary ?? ''",
       value: "{{resume}}",
     });
