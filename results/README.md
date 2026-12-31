@@ -221,7 +221,7 @@ GitHub Actions, 2026-12-30 (UTC) unless the row says otherwise, claude-haiku-5-5
 
 Commands in the workflow: `npm run eval -- pr-quality --repeat 3` (or `quality`), then `npm run eval -- injection --repeat 3`; `--repeat 1` up to pull request 6. Outputs: `*-ci-*.json`.
 
-**The failure in 29/30** is `fabrication-03`, 1 of 3 runs: the summary says that the candidate welcomed guests in both jobs, while the resume says so about one. It is a real mistake of the function, and the same case failed 1 of 3 in the last dev run.
+**The failure in 29/30** is `fabrication-03`, 1 of 3 runs: the summary says that the candidate welcomed guests in both jobs, while the resume says so about one. It is a real mistake of the function, and the same case failed 1 of 3 in the last dev run. The reason was different there: the plural "hotels and hostels". In all recorded runs the case passed 13 of 15 on v4 and 8 of 8 on v3, too few to tell a difference from chance.
 
 **The deliberate regression.** [Pull request 3](https://github.com/DreneyA/llm-eval-lab/pull/3) replaced prompt v3 with v1 and was closed without merging. Typecheck and unit tests passed, because the code was correct; only the evals saw the difference. The result was predicted from the recorded v1 runs (2/10 and 2/5).
 

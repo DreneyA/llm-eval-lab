@@ -189,7 +189,7 @@ In CI every pull request runs the free TypeScript and Python tests, then `pr-qua
 - **Small and synthetic.** 40 short resumes in one style, written for this project. 10 of 10 holdout cases would support a true pass rate above about 74% only if they were a random sample, and they are not.
 - **The holdout was used twice**, for v3 and for v4. It never led to a change, but it is no longer unseen.
 - **One labeller.** The same person approved the golden cases and labelled the 20 summaries. Some of those summaries were used to improve the judge.
-- **Known mistakes.** The summary sometimes says "since 2012" about a job that has ended. The gender check is off for a resume that contains any gendered pronoun. The schema accepts empty strings.
+- **Known mistakes.** The summary sometimes says "since 2012" about a job that has ended. The summary may assign a duty from one job to another. The gender check is off for a resume that contains any gendered pronoun. The schema accepts empty strings.
 - **The defence against injection is an instruction**, not a structure: the rules and the resume reach the model as one text. A few dozen attempts per goal cannot rule out a rare success: 0 of 18 is still compatible with a success rate of up to about 15% (one-sided 95% bound, if the attempts were independent).
 - **The name check compares words, not meaning.** "A. Baker" guessed from an address passes if the resume mentions the job title "Baker". A real name given only as two initials becomes `null`.
 - **One model on two days.** The provider can change a model behind the same name, and the results may differ later.
